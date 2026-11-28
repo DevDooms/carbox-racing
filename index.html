@@ -94,6 +94,35 @@
     </div>
   </section>
 
+  <!-- Vídeos que avançam conforme o scroll (rua → trilha) -->
+  <section class="scroll-video" data-scroll-video>
+    <div class="sv-sticky">
+      <div class="container sv-grid">
+        <div class="sv-text">
+          <div class="sv-steps">
+            <div class="sv-step is-active">
+              <span class="eyebrow"><span class="flag"><i></i><i></i><i></i></span>Na estrada</span>
+              <h2>Feito para <em>rodar</em></h2>
+              <p>Som encorpado e visual esportivo para o dia a dia, na cidade ou na rodovia.</p>
+              <a class="btn btn-primary" href="categoria.html?tipo=Link%20%2B%20Ponteira">Ver link + ponteira</a>
+            </div>
+            <div class="sv-step">
+              <span class="eyebrow"><span class="flag"><i></i><i></i><i></i></span>Na trilha</span>
+              <h2>Pronto para o <em>limite</em></h2>
+              <p>Sistemas full do coletor à ponteira, para quem leva a moto até o fim.</p>
+              <a class="btn btn-primary" href="categoria.html?tipo=Full">Ver escapamentos full</a>
+            </div>
+          </div>
+          <div class="sv-bar"><i></i></div>
+        </div>
+        <div class="sv-frame">
+          <video class="is-active" src="assets/video/estrada.mp4" poster="assets/video/estrada.jpg" muted playsinline preload="auto"></video>
+          <video src="assets/video/trilha.mp4" poster="assets/video/trilha.jpg" muted playsinline preload="auto"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" style="padding-top:0">
     <div class="container about">
       <div>
@@ -131,6 +160,7 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/scroll-video.js"></script>
   <script>
     document.getElementById('brands').innerHTML = Object.entries(BRANDS).map(([name, b]) =>
       `<a class="brand-card" href="categoria.html?marca=${encodeURIComponent(name)}"><img src="${b.icon}" alt="">${name}</a>`
