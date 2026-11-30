@@ -68,6 +68,17 @@
     Dafra: { icon: IMG + 'categoria_img_19_20220719153952.png', models: ['Next 250'] },
   };
 
+  // Categorias que não são marca (as mesmas do "Mais categorias" do site atual).
+  // `tipo` faz a categoria usar o filtro de tipo do catálogo em vez de uma lista própria.
+  const CATEGORIES = [
+    { slug: 'motocross', name: 'Motocross' },
+    { slug: 'royal-enfield', name: 'Royal Enfield' },
+    { slug: 'acessorios', name: 'Acessórios', tipo: 'acessorio' },
+    { slug: 'outros-produtos', name: 'Outros produtos' },
+    { slug: 'ponteiras-para-carros', name: 'Ponteiras para carros' },
+    { slug: 'adesivo', name: 'Adesivo' },
+  ];
+
   const BRANDS = [];
   const MODELS = [];
   Object.entries(BRAND_DATA).forEach(([name, b], i) => {
@@ -203,6 +214,7 @@
       compareAt: 1833.0,
       price: 1558.05,
       tags: ['Mais vendido'],
+      categories: ['motocross'],
       featured: true,
       images: [IMG + 'escapamento_pro_x_gp_carbon_full_honda_crf_250_f_2231_1_9c9ebc7248179cd311641fda605c5b67.jpg'],
     },
@@ -238,6 +250,7 @@
       options: isAcc ? [] : MATERIALS,
       images: p.images,
       tags: p.tags,
+      categories: p.categories || [],
       featured: !!p.featured,
       active: true,
       createdAt: new Date(2026, 10, 1 + i),
@@ -393,5 +406,5 @@
   // Pedido mostrado ao finalizar a compra no protótipo.
   const DEMO_ORDER_CODE = ORDERS[0].code;
 
-  Carbox.data = { BRANDS, MODELS, PRODUCTS, COUPONS, ORDERS, DEMO_ORDER_CODE };
+  Carbox.data = { BRANDS, MODELS, CATEGORIES, PRODUCTS, COUPONS, ORDERS, DEMO_ORDER_CODE };
 })(window.Carbox);

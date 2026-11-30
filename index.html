@@ -42,12 +42,13 @@
         <div class="container hero-grid">
           <div>
             <span class="kicker"><b>EST. 1979</b> Fabricação própria · Embu-Guaçu/SP</span>
-            <h1>
-              <span class="line"><span>O ronco</span></span>
-              <span class="line"><span>certo pra</span></span>
-              <span class="line"
-                ><span><em class="red">sua moto</em></span></span
-              >
+            <h1 class="hero-brand">
+              <img
+                class="hero-logo"
+                src="https://images.tcdn.com.br/files/442878/themes/31/img/settings/carbox_logo_ita1_loja.png"
+                alt="Carbox Racing"
+              />
+              <span class="hero-slogan">Performance que <em class="red">se ouve</em></span>
             </h1>
             <p class="lead">
               Escapamentos full, link pipe e ponteiras em inox, titânio e fibra de carbono legítima. Feitos sob medida, um a um, na nossa
@@ -72,16 +73,33 @@
             </form>
           </div>
 
-          <div class="hero-visual" data-hero-product>
+          <!-- Promoções relâmpago: carrossel com setas (os slides são montados pelo home-page.js) -->
+          <div class="hero-visual" data-flash aria-roledescription="carrossel" aria-label="Promoções relâmpago">
             <div class="plate"></div>
-            <img src="" alt="" />
+            <div class="flash-badge">
+              <span class="flash-bolt" aria-hidden="true">⚡</span> Promoção relâmpago
+              <span class="flash-timer"><span class="flash-timer-lbl">termina em </span><b data-flash-timer>--:--:--</b></span>
+            </div>
+            <div class="flash-slides" data-flash-slides aria-live="polite"></div>
             <div class="heat-bar"></div>
             <div class="spec spec-1"><span>Material</span><b>AISI 304</b></div>
             <div class="spec spec-2"><span>Ponteira</span><b class="heat-text">Titânio</b></div>
-            <a href="catalogo.html" class="spec spec-3">
-              <span data-hero-tag></span>
-              <b data-hero-title></b>
+            <a href="catalogo.html" class="spec spec-3" data-flash-link>
+              <span data-flash-tag></span>
+              <b data-flash-title></b>
+              <span class="spec-price"><s data-flash-old></s> <b data-flash-price></b></span>
             </a>
+            <button type="button" class="flash-arrow prev" data-flash-prev aria-label="Promoção anterior">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="flash-arrow next" data-flash-next aria-label="Próxima promoção">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="flash-dots" data-flash-dots></div>
           </div>
         </div>
       </section>

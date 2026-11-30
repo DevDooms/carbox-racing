@@ -1,9 +1,8 @@
 /*
  * Tokens de design: cores, fontes e medidas.
  * Direção: "box de corrida / ficha técnica". Carbono escuro, vermelho Carbox,
- * tipografia condensada de pista e o degradê de titânio aquecido
- * (azul → violeta → dourado, a cor que a ponteira ganha com o calor)
- * como assinatura, usado com parcimônia.
+ * tipografia condensada de pista e o degradê vermelho → branco → verde
+ * (as faixas da logo) como assinatura, usado com parcimônia.
  */
 :root {
   --ink: #09090a;
@@ -21,7 +20,9 @@
   --pix: #32bcad;
   --ok: #3ccf7a;
   --warn: #f2b33d;
-  --heat: linear-gradient(100deg, #2a59d6 0%, #6b3fc6 30%, #b25aa8 52%, #d99a3e 78%, #f1d38a 100%);
+  --heat: linear-gradient(100deg, #c4001f 0%, #ec1c35 28%, #f4f1ea 50%, #2fbf63 72%, #0e8a3c 100%);
+  /* cor real do titânio aquecido, só para a amostra de material "Titânio degradê" */
+  --titanium: linear-gradient(100deg, #2a59d6 0%, #6b3fc6 30%, #b25aa8 52%, #d99a3e 78%, #f1d38a 100%);
   --max: 1320px;
   --cut: 14px;
   --font-display: 'Saira Extra Condensed', 'Arial Narrow', sans-serif;

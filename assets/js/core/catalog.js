@@ -2,7 +2,7 @@
 // Ponto de troca: na integração com a Tray, estas funções passam a ler os dados da loja.
 (function (Carbox) {
   'use strict';
-  const { BRANDS, MODELS, PRODUCTS } = Carbox.data;
+  const { BRANDS, MODELS, CATEGORIES, PRODUCTS } = Carbox.data;
   const { normalize } = Carbox.utils;
 
   /** Produto com nomes da marca e do modelo da moto resolvidos. */
@@ -30,6 +30,10 @@
       }));
   }
 
+  /** Categorias extras (Motocross, Royal Enfield…) com o link do catálogo de cada uma. */
+  const getCategories = () =>
+    CATEGORIES.map((c) => ({ ...c, href: c.tipo ? `catalogo.html?tipo=${c.tipo}` : `catalogo.html?categoria=${c.slug}` }));
+
   const SORTERS = {
     menor: (a, b) => a.price - b.price,
     maior: (a, b) => b.price - a.price,
@@ -37,15 +41,16 @@
   };
   const byFeatured = (a, b) => Number(b.featured) - Number(a.featured) || b.id - a.id;
 
-  /** Filtros: { marca, modelo, tipo, q, ordem } (os mesmos nomes dos parâmetros da URL). */
+  /** Filtros: { marca, modelo, tipo, categoria, q, ordem } (os mesmos nomes dos parâmetros da URL). */
   function listProducts(filters = {}, { includeInactive = false } = {}) {
-    const { marca, modelo, tipo, q, ordem } = filters;
+    const { marca, modelo, tipo, categoria, q, ordem } = filters;
     const term = q ? normalize(q.trim()) : '';
     return PRODUCTS.map(withMoto)
       .filter((p) => includeInactive || p.active)
       .filter((p) => !marca || p.brandSlug === marca)
       .filter((p) => !modelo || p.modelSlug === modelo)
       .filter((p) => !tipo || p.type === tipo)
+      .filter((p) => !categoria || (p.categories || []).includes(categoria))
       .filter((p) => !term || normalize(`${p.name} ${p.brandName || ''} ${p.modelName || ''} ${p.sku || ''}`).includes(term))
       .sort(SORTERS[ordem] || byFeatured);
   }
@@ -69,5 +74,5 @@
       .slice(0, limit);
   }
 
-  Carbox.catalog = { motoLabel, getBrandsWithModels, listProducts, getProductBySlug, getProductById, getRelatedProducts };
+  Carbox.catalog = { motoLabel, getBrandsWithModels, getCategories, listProducts, getProductBySlug, getProductById, getRelatedProducts };
 })(window.Carbox);

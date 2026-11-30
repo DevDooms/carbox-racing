@@ -25,7 +25,7 @@ Depois abra http://localhost:5500. O painel fica em http://localhost:5500/admin/
 | Arquivo                                     | O que mostra                                                                                                       |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `index.html`                                | Hero com seletor de moto, marcas, destaques, full × link + ponteira, vídeo que avança com o scroll, materiais      |
-| `catalogo.html`                             | Filtros por tipo, marca e modelo, busca e ordenação (`?marca=&modelo=&tipo=&q=&ordem=`)                            |
+| `catalogo.html`                             | Filtros por tipo, categoria, marca e modelo, busca e ordenação (`?marca=&modelo=&tipo=&categoria=&q=&ordem=`)      |
 | `produto.html?slug=…`                       | Galeria, escolha do material da ponteira, prazo de fabricação, simulação de frete, ficha técnica, relacionados     |
 | `carrinho.html`, `checkout.html`            | Carrinho salvo no navegador, dados, CEP com endereço automático (ViaCEP), frete, PIX −5% ou 6x, cupom (`CARBOX10`) |
 | `rastreio.html`, `pedido.html?codigo=…`     | Busca e acompanhamento do pedido com linha do tempo. Teste com `CBX9P4R6D` / `marcos@example.com`                  |
@@ -53,6 +53,7 @@ No painel, os botões de salvar só mostram um aviso: nada é gravado.
     │   ├── utilities.css      espaçamentos e ajustes pontuais
     │   └── layout.css, home.css, catalog.css, product.css,
     │       checkout.css, order.css, admin.css     um arquivo por área
+    ├── img/pagamento/         ícones das formas de pagamento (Shopify payment_icons, MIT)
     ├── js/
     │   ├── core/              usado pela loja e pelo painel (carregado em toda página, nesta ordem)
     │   │   ├── utils.js       regras da loja (PIX 5%, 6x), formatação, máscaras, totais, atalhos de DOM
