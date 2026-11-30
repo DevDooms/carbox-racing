@@ -565,9 +565,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%),
-    linear-gradient(0deg, var(--ink), transparent 14%);
+  background: linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%), linear-gradient(0deg, var(--ink), transparent 14%);
 }
 .sv-content {
   position: relative;
