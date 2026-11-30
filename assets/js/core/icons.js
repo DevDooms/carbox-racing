@@ -16,6 +16,8 @@
     box: 'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
     list: 'M4 6h16M4 12h16M4 18h10',
     ticket: 'M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM10 7v12',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c1.4-3.3 4.3-5 7.5-5s6.1 1.7 7.5 5',
+    close: 'M6 6l12 12M18 6L6 18',
   };
 
   // Ícones de marca (preenchidos, 24×24), do Simple Icons (CC0): https://simpleicons.org

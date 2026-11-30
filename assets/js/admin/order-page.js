@@ -54,5 +54,4 @@
   form.elements.status.value = order.status;
   form.elements.trackingCode.value = order.trackingCode || '';
   form.elements.notes.value = order.notes || '';
-  $('[data-customer-view]').href = `../pedido.html?codigo=${order.code}`;
 })(window.Carbox);

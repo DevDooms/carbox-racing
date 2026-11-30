@@ -3,7 +3,7 @@
 (function (Carbox) {
   'use strict';
   const { esc } = Carbox.utils;
-  const { SITE, whatsappLink } = Carbox.site;
+  const { SITE, TRAY, whatsappLink } = Carbox.site;
   const { icon, brandIcon, hydrateIcons } = Carbox.icons;
   const PAY_IMG = 'assets/img/pagamento/';
 
@@ -37,10 +37,23 @@
             <kbd>ENTER</kbd>
           </form>
           <div class="header-actions">
-            <a href="rastreio.html" class="hbtn">${icon('truck')}<span class="lbl">Meu pedido</span></a>
-            <a href="carrinho.html" class="hbtn" data-cart-button>
+            <!--
+              Conta do cliente. Na Tray, a plataforma mostra um bloco ou outro pelo atributo
+              data-logged-user (com a classe tray-hide) e preenche data-customer="name".
+              No protótipo aparece sempre o estado "não logado".
+            -->
+            <div class="account" data-logged-user="false">
+              <a href="${TRAY.login}" class="hbtn">${icon('user')}<span class="lbl">Entrar</span></a>
+              <a href="${TRAY.signUp}" class="account-sub">ou cadastre-se</a>
+            </div>
+            <div class="account" data-logged-user="true">
+              <a href="${TRAY.account}" class="hbtn">${icon('user')}<span class="lbl">Olá, <span data-customer="name"></span></span></a>
+              <a href="${TRAY.logout}" class="account-sub">Sair</a>
+            </div>
+            <a href="${TRAY.account}" class="hbtn">${icon('truck')}<span class="lbl">Meus pedidos</span></a>
+            <button type="button" class="hbtn cart-toggle" data-cart-button aria-haspopup="dialog">
               ${icon('cart')}<span class="count" hidden></span><span class="lbl">Carrinho</span>
-            </a>
+            </button>
           </div>
         </div>
         <nav class="nav" aria-label="Marcas e categorias">
@@ -90,11 +103,11 @@
             <div>
               <h4>Ajuda</h4>
               <ul>
-                <li><a href="rastreio.html">Acompanhar pedido</a></li>
-                <li><a href="catalogo.html">Catálogo completo</a></li>
+                <li><a href="${TRAY.account}">Meus pedidos e rastreio</a></li>
+                <li><a href="${TRAY.account}">Minha conta</a></li>
+                <li><a href="ajuda.html">Não achou o que queria?</a></li>
                 <li><a href="${whatsappLink()}" ${ext}>Falar com um técnico</a></li>
-                <li>Troca fácil em 30 dias</li>
-                <li>Garantia de 90 dias</li>
+                <li><a href="${TRAY.contact}">Fale conosco</a></li>
               </ul>
             </div>
             <div>
@@ -115,6 +128,9 @@
               </div>
             </div>
           </div>
+          <nav class="footer-links" aria-label="Informações da loja">
+            ${TRAY.pages.map((pg) => `<a href="${pg.url}">${pg.label}</a>`).join('')}
+          </nav>
           <div class="footer-bottom">
             <span>© ${new Date().getFullYear()} ${SITE.name} · Todos os direitos reservados</span>
             <div class="pay" aria-label="Formas de pagamento">
@@ -156,12 +172,20 @@
     box.addEventListener('focusout', (e) => !box.contains(e.relatedTarget) && setOpen(false));
   }
 
+  /** Links fixos no HTML que apontam para páginas da Tray: <a data-tray="account">. */
+  function hydrateTrayLinks() {
+    document.querySelectorAll('a[data-tray]').forEach((a) => {
+      if (TRAY[a.dataset.tray]) a.href = TRAY[a.dataset.tray];
+    });
+  }
+
   function init() {
     const h = document.getElementById('site-header');
     const f = document.getElementById('site-footer');
     if (h) h.innerHTML = header();
     if (f) f.innerHTML = footer();
     initNavMore();
+    hydrateTrayLinks();
     Carbox.cart.subscribe(updateCartCount);
     hydrateIcons();
     Carbox.ui.initReveal();

@@ -403,8 +403,5 @@
     return { ...o, id: i + 1, subtotal, discount, total: subtotal - discount + o.shipping };
   });
 
-  // Pedido mostrado ao finalizar a compra no protótipo.
-  const DEMO_ORDER_CODE = ORDERS[0].code;
-
-  Carbox.data = { BRANDS, MODELS, CATEGORIES, PRODUCTS, COUPONS, ORDERS, DEMO_ORDER_CODE };
+  Carbox.data = { BRANDS, MODELS, CATEGORIES, PRODUCTS, COUPONS, ORDERS };
 })(window.Carbox);

@@ -119,7 +119,7 @@
       qty: state.qty,
       weightGrams: p.weightGrams,
     });
-    ui.toast('Adicionado ao carrinho · <a href="carrinho.html">Ver carrinho</a>');
+    Carbox.cartDrawer.open();
   });
 
   // ---------- frete ----------

@@ -32,10 +32,34 @@
     ],
   };
 
+  // Páginas que são da própria Tray (fechadas: o tema não muda o código delas, só as cores pelo
+  // painel em Configurações > Minha Loja > Aparência do carrinho). Endereços do site atual.
+  // No tema da Tray, troque pelas variáveis da plataforma: {{ links.login }}, {{ links.sign_in }},
+  // {{ links.cart }} etc., e use caminhos relativos (sem o domínio).
+  const TRAY_BASE = 'https://www.carboxracing.com.br';
+  const TRAY = {
+    login: `${TRAY_BASE}/my-account/login`, // {{ links.login }}
+    signUp: `${TRAY_BASE}/cadastro`, // {{ links.sign_in }}
+    account: `${TRAY_BASE}/central-do-cliente`, // pedidos, rastreio, endereços e dados do cliente
+    logout: `${TRAY_BASE}/loja/logout.php?loja=vb5qkid2`,
+    checkout: `${TRAY_BASE}/loja/redirect_cart_service.php?loja=vb5qkid2`, // {{ links.cart }}
+    contact: `${TRAY_BASE}/contato`,
+    // páginas institucionais: o texto é editado no painel da Tray, o visual vem do tema
+    pages: [
+      { label: 'Como comprar', url: `${TRAY_BASE}/como-comprar` },
+      { label: 'Envio', url: `${TRAY_BASE}/envio` },
+      { label: 'Pagamento', url: `${TRAY_BASE}/pagamento` },
+      { label: 'Tempo de garantia', url: `${TRAY_BASE}/tempo-de-garantia` },
+      { label: 'Segurança', url: `${TRAY_BASE}/seguranca` },
+      { label: 'Depoimentos de clientes', url: `${TRAY_BASE}/depoimentos-de-clientes` },
+    ],
+  };
+
   const DEFAULT_WA_TEXT = 'Olá! Vim pelo site e preciso de ajuda para escolher um escapamento.';
 
   Carbox.site = {
     SITE,
+    TRAY,
     /** Link do WhatsApp da loja com mensagem pré-preenchida. */
     whatsappLink: (text = DEFAULT_WA_TEXT) => `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`,
     /** Link do WhatsApp para falar com um cliente (painel). */

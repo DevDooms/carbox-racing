@@ -132,6 +132,29 @@
   font: 600 10.5px/18px var(--font-mono);
   text-align: center;
 }
+/* conta do cliente (Entrar / Olá, nome) */
+.account {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+.account .hbtn {
+  height: 30px;
+}
+.account-sub {
+  padding: 0 12px 0 42px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.account-sub:hover {
+  color: var(--bone);
+  text-decoration: underline;
+}
+/* No protótipo ninguém está logado. Na Tray, a plataforma alterna estes blocos sozinha. */
+[data-logged-user='true'] {
+  display: none;
+}
 .nav {
   border-top: 1px solid var(--line);
 }
@@ -317,6 +340,15 @@
 .footer a:hover {
   color: var(--bone);
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--bone-2);
+}
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -455,7 +487,8 @@
 }
 @media (max-width: 640px) {
   .hbtn .lbl,
-  .nav-more-lbl {
+  .nav-more-lbl,
+  .account-sub {
     display: none;
   }
 }

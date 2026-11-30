@@ -8,7 +8,20 @@ Todos os dados são de exemplo:
 
 - Produtos, preços e fotos vêm do site atual (28/11/2026). As fotos carregam do CDN da Tray, então é preciso estar online.
 - Pedidos e clientes são fictícios.
-- Frete, cupom e checkout são simulados. Nada é cobrado nem gravado.
+- O carrinho fica salvo só no navegador e o frete da página de produto é simulado. Nada é cobrado nem gravado.
+
+## O que é do tema e o que é da Tray
+
+O protótipo só tem as páginas que a Tray deixa personalizar pelo código do tema. As outras são da própria plataforma e o site leva até elas:
+
+| Página da Tray                                | Como o site chega lá                             | O que dá para mudar                                                        |
+| --------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
+| Carrinho e checkout                           | "Finalizar compra" no carrinho lateral           | Só as cores, no painel: Configurações > Minha Loja > Aparência do carrinho |
+| Central do cliente (pedidos, rastreio, dados) | "Meus pedidos" no topo e "Minha conta" no rodapé | As mesmas cores do carrinho                                                |
+| Login e cadastro                              | "Entrar" e "ou cadastre-se" no topo              | A documentação da Tray não detalha; confirmar com o suporte                |
+| Páginas institucionais e contato              | Links no rodapé                                  | O texto no painel; o visual vem do tema                                    |
+
+Os endereços dessas páginas ficam em `assets/js/core/site.js` (`TRAY`), com o nome da variável da Tray ao lado de cada um (`{{ links.login }}`, `{{ links.cart }}`…). No protótipo, "Finalizar compra" só mostra um aviso, porque os itens não estão no carrinho da Tray de verdade.
 
 ## Abrir
 
@@ -22,27 +35,27 @@ Depois abra http://localhost:5500. O painel fica em http://localhost:5500/admin/
 
 ## Páginas
 
-| Arquivo                                     | O que mostra                                                                                                       |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `index.html`                                | Hero com seletor de moto, marcas, destaques, full × link + ponteira, vídeo que avança com o scroll, materiais      |
-| `catalogo.html`                             | Filtros por tipo, categoria, marca e modelo, busca e ordenação (`?marca=&modelo=&tipo=&categoria=&q=&ordem=`)      |
-| `produto.html?slug=…`                       | Galeria, escolha do material da ponteira, prazo de fabricação, simulação de frete, ficha técnica, relacionados     |
-| `carrinho.html`, `checkout.html`            | Carrinho salvo no navegador, dados, CEP com endereço automático (ViaCEP), frete, PIX −5% ou 6x, cupom (`CARBOX10`) |
-| `rastreio.html`, `pedido.html?codigo=…`     | Busca e acompanhamento do pedido com linha do tempo. Teste com `CBX9P4R6D` / `marcos@example.com`                  |
-| `404.html`                                  | Página não encontrada                                                                                              |
-| `admin/index.html`                          | Visão geral: faturamento, ticket médio, fila de produção, últimos pedidos                                          |
-| `admin/pedidos.html`, `admin/pedido.html`   | Lista com filtro por status e busca; detalhe com itens, cliente, status e rastreio                                 |
-| `admin/produtos.html`, `admin/produto.html` | Lista e formulário (fotos, variações de material, preço, estoque, prazo)                                           |
-| `admin/marcas.html`, `admin/cupons.html`    | Marcas/modelos e cupons                                                                                            |
-| `admin/login.html`                          | Tela de login (visual)                                                                                             |
+| Arquivo                                     | O que mostra                                                                                                   |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `index.html`                                | Hero com seletor de moto, marcas, destaques, full × link + ponteira, vídeo que avança com o scroll, materiais  |
+| `catalogo.html`                             | Filtros por tipo, categoria, marca e modelo, busca e ordenação (`?marca=&modelo=&tipo=&categoria=&q=&ordem=`)  |
+| `produto.html?slug=…`                       | Galeria, escolha do material da ponteira, prazo de fabricação, simulação de frete, ficha técnica, relacionados |
+| Carrinho lateral (em todas as páginas)      | Abre pelo botão do topo e ao adicionar um produto; "Finalizar compra" leva ao checkout da Tray                 |
+| `ajuda.html`                                | "Não achou o que queria?": pedido sob medida pelo WhatsApp, atalhos para Meus pedidos e Fale conosco           |
+| `404.html`                                  | Página não encontrada                                                                                          |
+| `admin/index.html`                          | Visão geral: faturamento, ticket médio, fila de produção, últimos pedidos                                      |
+| `admin/pedidos.html`, `admin/pedido.html`   | Lista com filtro por status e busca; detalhe com itens, cliente, status e rastreio                             |
+| `admin/produtos.html`, `admin/produto.html` | Lista e formulário (fotos, variações de material, preço, estoque, prazo)                                       |
+| `admin/marcas.html`, `admin/cupons.html`    | Marcas/modelos e cupons                                                                                        |
+| `admin/login.html`                          | Tela de login (visual)                                                                                         |
 
 No painel, os botões de salvar só mostram um aviso: nada é gravado.
 
 ## Estrutura
 
 ```
-├── index.html, catalogo.html, produto.html, carrinho.html, checkout.html,
-│   rastreio.html, pedido.html, 404.html          páginas da loja
+├── index.html, catalogo.html, produto.html,
+│   ajuda.html, 404.html                           páginas da loja
 ├── admin/                                         páginas do painel
 └── assets/
     ├── css/
@@ -52,12 +65,12 @@ No painel, os botões de salvar só mostram um aviso: nada é gravado.
     │   ├── components.css     botões, formulários, cards, alertas, toast
     │   ├── utilities.css      espaçamentos e ajustes pontuais
     │   └── layout.css, home.css, catalog.css, product.css,
-    │       checkout.css, order.css, admin.css     um arquivo por área
+    │       cart.css, help.css, admin.css          um arquivo por área
     ├── img/pagamento/         ícones das formas de pagamento (Shopify payment_icons, MIT)
     ├── js/
     │   ├── core/              usado pela loja e pelo painel (carregado em toda página, nesta ordem)
     │   │   ├── utils.js       regras da loja (PIX 5%, 6x), formatação, máscaras, totais, atalhos de DOM
-    │   │   ├── site.js        dados institucionais e links do WhatsApp
+    │   │   ├── site.js        dados institucionais, links do WhatsApp e endereços das páginas da Tray
     │   │   ├── data.js        DADOS DE EXEMPLO (marcas, produtos, pedidos, cupons)
     │   │   ├── catalog.js     consultas de marcas, modelos e produtos
     │   │   ├── orders.js      consultas de pedidos e cupons
@@ -66,7 +79,7 @@ No painel, os botões de salvar só mostram um aviso: nada é gravado.
     │   │   ├── icons.js       ícones SVG
     │   │   ├── templates.js   trechos de HTML reutilizados (card de produto, breadcrumbs, totais do pedido…)
     │   │   └── ui.js          comportamentos: toast, animação de entrada, quantidade, formulários de demonstração
-    │   ├── store/             topo/rodapé (layout.js), vídeo no scroll e um *-page.js por página da loja
+    │   ├── store/             topo/rodapé (layout.js), carrinho lateral (cart-drawer.js), vídeo no scroll e um *-page.js por página da loja
     │   └── admin/             barra lateral (layout.js), tabelas (tables.js) e um *-page.js por página do painel
     └── video/                 vídeos da seção "Feito para rodar"
 ```
@@ -75,7 +88,7 @@ No painel, os botões de salvar só mostram um aviso: nada é gravado.
 
 - Cada HTML tem a estrutura fixa da página. As partes repetidas (cards de produto, filtros, linhas de tabela) são montadas pelo script da página a partir de `data.js`.
 - Toda página carrega o mesmo bloco de scripts de `core/` (comentado no `<head>`), depois o layout da área e o `*-page.js` dela.
-- O topo e o rodapé da loja são montados por `store/layout.js` em `#site-header` e `#site-footer`. No painel, a barra lateral e o aviso de protótipo são montados por `admin/layout.js`.
+- O topo e o rodapé da loja são montados por `store/layout.js` em `#site-header` e `#site-footer`, e o carrinho lateral por `store/cart-drawer.js`. No painel, a barra lateral e o aviso de protótipo são montados por `admin/layout.js`.
 - Os scripts são clássicos (com `defer`) e compartilham o objeto global `Carbox` (`Carbox.utils`, `Carbox.catalog`, `Carbox.templates`…), por isso a página abre até sem servidor.
 - Formulários com o atributo `data-demo-form` não enviam nada, só mostram um aviso.
 
