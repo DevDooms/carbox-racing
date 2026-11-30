@@ -1,0 +1,12 @@
+{
+  "redirects": [
+    { "source": "/painel", "destination": "/admin/login.html", "permanent": false },
+    { "source": "/admin", "destination": "/admin/login.html", "permanent": false },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "carbox-painel.vercel.app" }],
+      "destination": "/admin/login.html",
+      "permanent": false
+    }
+  ]
+}
