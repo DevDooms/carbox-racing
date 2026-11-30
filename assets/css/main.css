@@ -1,0 +1,19 @@
+/*
+ * Carbox Racing — sistema visual
+ * Direção: "box de corrida / ficha técnica". Carbono escuro, vermelho Carbox,
+ * tipografia condensada de pista e o degradê de titânio aquecido como assinatura.
+ *
+ * Cada área tem seu arquivo nesta pasta. A ordem importa: tokens → base → componentes → páginas.
+ * As fontes (Saira Extra Condensed, Archivo, JetBrains Mono) são carregadas no <head> de cada página.
+ */
+@import url('tokens.css');
+@import url('base.css');
+@import url('components.css');
+@import url('utilities.css');
+@import url('layout.css');
+@import url('home.css');
+@import url('catalog.css');
+@import url('product.css');
+@import url('checkout.css');
+@import url('order.css');
+@import url('admin.css');

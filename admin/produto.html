@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Produto · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../assets/js/core/utils.js" defer></script>
+    <script src="../assets/js/core/site.js" defer></script>
+    <script src="../assets/js/core/data.js" defer></script>
+    <script src="../assets/js/core/catalog.js" defer></script>
+    <script src="../assets/js/core/orders.js" defer></script>
+    <script src="../assets/js/core/cart.js" defer></script>
+    <script src="../assets/js/core/shipping.js" defer></script>
+    <script src="../assets/js/core/icons.js" defer></script>
+    <script src="../assets/js/core/templates.js" defer></script>
+    <script src="../assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="../assets/js/admin/layout.js" defer></script>
+    <script src="../assets/js/admin/product-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <a class="link-more" href="produtos.html">← Produtos</a>
+            <h1 data-title>Novo produto</h1>
+          </div>
+          <div class="adm-actions">
+            <a class="btn btn-ghost btn-sm" target="_blank" data-store-link hidden>Ver na loja ↗</a>
+          </div>
+        </div>
+
+        <!-- Sem ?id= abre vazio (novo produto). Em ?id=N vem preenchido. -->
+        <form class="adm-grid" data-demo-form data-product-form>
+          <div>
+            <section class="panel">
+              <div class="panel-head"><h2>Informações</h2></div>
+              <div class="panel-body form-grid">
+                <label class="field span-4"
+                  ><span>Nome do produto</span><input class="input" name="name" required placeholder="Escapamento Esportivo GP Tech"
+                /></label>
+                <label class="field">
+                  <span>Tipo</span>
+                  <select class="select" name="type">
+                    <option value="full">Full</option>
+                    <option value="link" selected>Link + Ponteira</option>
+                    <option value="acessorio">Acessório</option>
+                  </select>
+                </label>
+                <label class="field span-2">
+                  <span>Moto (marca / modelo)</span>
+                  <select class="select" name="modelId">
+                    <option value="">— Universal / sem moto —</option>
+                  </select>
+                </label>
+                <label class="field"><span>Código (SKU)</span><input class="input" name="sku" /></label>
+                <label class="field span-4"><span>Descrição</span><textarea class="textarea" name="description" rows="6"></textarea></label>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Fotos</h2>
+                <span class="mono muted">A primeira é a capa</span>
+              </div>
+              <div class="panel-body">
+                <div class="img-list" data-images></div>
+                <div class="row-2">
+                  <label class="field">
+                    <span>Enviar arquivos (JPG, PNG, WebP)</span>
+                    <input class="input input-file" type="file" name="newImages" multiple accept="image/jpeg,image/png,image/webp" />
+                  </label>
+                  <div class="field">
+                    <span>Ou colar URL da imagem</span>
+                    <div class="inline-form">
+                      <input class="input" name="imageUrl" placeholder="https://…" aria-label="URL da imagem" />
+                      <button type="button" class="btn" data-add-image>Adicionar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head"><h2>Variações</h2></div>
+              <div class="panel-body form-grid">
+                <label class="field span-2"
+                  ><span>Nome da escolha</span
+                  ><input class="input" name="optionLabel" value="Material da ponteira" placeholder="Material da ponteira"
+                /></label>
+                <label class="field span-4">
+                  <span>Opções — uma por linha. Acréscimo opcional: “Titânio natural | 150,00”</span>
+                  <textarea class="textarea" name="options" rows="5">
+Aço inox
+Fibra de carbono
+Titânio degradê
+Titânio natural</textarea>
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <div class="adm-aside">
+            <section class="panel">
+              <div class="panel-head"><h2>Preço e estoque</h2></div>
+              <div class="panel-body">
+                <label class="field"
+                  ><span>Preço de venda (R$)</span><input class="input" name="price" required inputmode="decimal" placeholder="1.377,12"
+                /></label>
+                <label class="field"
+                  ><span>Preço “de” riscado (R$, opcional)</span><input class="input" name="compareAt" inputmode="decimal"
+                /></label>
+                <div class="row-2">
+                  <label class="field"
+                    ><span>Estoque</span><input class="input" name="stock" inputmode="numeric" placeholder="Sob encomenda"
+                  /></label>
+                  <label class="field"
+                    ><span>Fabricação (dias)</span><input class="input" name="leadTimeDays" inputmode="numeric" value="15"
+                  /></label>
+                </div>
+                <label class="field"
+                  ><span>Peso para frete (gramas)</span><input class="input" name="weightGrams" inputmode="numeric" value="4000"
+                /></label>
+                <label class="field"
+                  ><span>Etiquetas (separadas por vírgula)</span><input class="input" name="tags" placeholder="Lançamento, Mais vendido"
+                /></label>
+                <label class="check"><input type="checkbox" name="featured" /> Destaque na home</label>
+                <label class="check"><input type="checkbox" name="active" checked /> Visível na loja</label>
+                <button class="btn btn-red no-arrow" data-submit>Criar produto</button>
+              </div>
+            </section>
+          </div>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

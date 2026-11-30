@@ -1,33 +1,99 @@
-# Mockup: redesign Carbox Racing
+# Carbox Racing · novo design (protótipo)
 
-Protótipo navegável da proposta de novo site. Não é a loja real: preços, nomes e fotos foram tirados do site atual só para demonstração, e frete, cupom e checkout são simulados.
+Protótipo navegável do novo site da Carbox Racing e do painel administrativo, em **HTML, CSS e JavaScript puro**. Não usa framework nem tem etapa de build.
 
-## Como abrir
+**É só o design.** A loja continua na Tray: vitrine, checkout, pagamento, frete e pedidos ficam lá. A vitrine deste protótipo serve de base para o tema da Tray. O painel depois vai se conectar à API da Tray.
 
-Abra `index.html` no navegador (duplo clique). Não precisa de servidor.
-É preciso estar conectado à internet, porque as fotos vêm do servidor de imagens da loja atual (Tray) e as fontes vêm do Google Fonts.
+Todos os dados são de exemplo:
+
+- Produtos, preços e fotos vêm do site atual (28/11/2026). As fotos carregam do CDN da Tray, então é preciso estar online.
+- Pedidos e clientes são fictícios.
+- Frete, cupom e checkout são simulados. Nada é cobrado nem gravado.
+
+## Abrir
+
+Dá para abrir o `index.html` com duplo clique. Para navegar como num site de verdade, use um servidor local:
+
+```bash
+npm start            # = python -m http.server 5500
+```
+
+Depois abra http://localhost:5500. O painel fica em http://localhost:5500/admin/ (qualquer e-mail e senha entram).
 
 ## Páginas
 
-| Página | O que mostrar na apresentação |
-|--------|-------------------------------|
-| `index.html` | Seletor de moto no topo, compra por marca, explicação full × link + ponteira, bloco institucional |
-| `categoria.html` | Filtros por tipo, marca e preço, ordenação. Teste vindo do seletor (ex.: Kawasaki → ZX-4R) |
-| `produto.html?id=gp-tech-evo-zx4r` | Galeria, escolha visual do material, prazo de fabricação, abas, relacionados |
-| `carrinho.html` | Resumo com PIX e parcelamento |
+| Arquivo                                     | O que mostra                                                                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `index.html`                                | Hero com seletor de moto, marcas, destaques, full × link + ponteira, vídeo que avança com o scroll, materiais      |
+| `catalogo.html`                             | Filtros por tipo, marca e modelo, busca e ordenação (`?marca=&modelo=&tipo=&q=&ordem=`)                            |
+| `produto.html?slug=…`                       | Galeria, escolha do material da ponteira, prazo de fabricação, simulação de frete, ficha técnica, relacionados     |
+| `carrinho.html`, `checkout.html`            | Carrinho salvo no navegador, dados, CEP com endereço automático (ViaCEP), frete, PIX −5% ou 6x, cupom (`CARBOX10`) |
+| `rastreio.html`, `pedido.html?codigo=…`     | Busca e acompanhamento do pedido com linha do tempo. Teste com `CBX9P4R6D` / `marcos@example.com`                  |
+| `404.html`                                  | Página não encontrada                                                                                              |
+| `admin/index.html`                          | Visão geral: faturamento, ticket médio, fila de produção, últimos pedidos                                          |
+| `admin/pedidos.html`, `admin/pedido.html`   | Lista com filtro por status e busca; detalhe com itens, cliente, status e rastreio                                 |
+| `admin/produtos.html`, `admin/produto.html` | Lista e formulário (fotos, variações de material, preço, estoque, prazo)                                           |
+| `admin/marcas.html`, `admin/cupons.html`    | Marcas/modelos e cupons                                                                                            |
+| `admin/login.html`                          | Tela de login (visual)                                                                                             |
 
-Roteiro sugerido: home → selecionar Kawasaki / ZX-4R → abrir o GP Tech EVO → escolher material → adicionar ao carrinho. Depois repetir no celular (ou com o DevTools em modo mobile).
+No painel, os botões de salvar só mostram um aviso: nada é gravado.
 
 ## Estrutura
 
 ```
-mockup/
-├── index.html, categoria.html, produto.html, carrinho.html
+├── index.html, catalogo.html, produto.html, carrinho.html, checkout.html,
+│   rastreio.html, pedido.html, 404.html          páginas da loja
+├── admin/                                         páginas do painel
 └── assets/
-    ├── css/style.css   # todo o visual (tokens de cor no :root)
-    └── js/
-        ├── data.js     # produtos e marcas de exemplo
-        └── app.js      # topo, rodapé, card, carrinho, seletor de moto
+    ├── css/
+    │   ├── main.css           importa os outros arquivos, na ordem
+    │   ├── tokens.css         cores, fontes e medidas (mude o visual por aqui)
+    │   ├── base.css           reset, tipografia, textura de fundo
+    │   ├── components.css     botões, formulários, cards, alertas, toast
+    │   ├── utilities.css      espaçamentos e ajustes pontuais
+    │   └── layout.css, home.css, catalog.css, product.css,
+    │       checkout.css, order.css, admin.css     um arquivo por área
+    ├── js/
+    │   ├── core/              usado pela loja e pelo painel (carregado em toda página, nesta ordem)
+    │   │   ├── utils.js       regras da loja (PIX 5%, 6x), formatação, máscaras, totais, atalhos de DOM
+    │   │   ├── site.js        dados institucionais e links do WhatsApp
+    │   │   ├── data.js        DADOS DE EXEMPLO (marcas, produtos, pedidos, cupons)
+    │   │   ├── catalog.js     consultas de marcas, modelos e produtos
+    │   │   ├── orders.js      consultas de pedidos e cupons
+    │   │   ├── cart.js        carrinho no localStorage
+    │   │   ├── shipping.js    frete simulado e busca de CEP
+    │   │   ├── icons.js       ícones SVG
+    │   │   ├── templates.js   trechos de HTML reutilizados (card de produto, breadcrumbs, totais do pedido…)
+    │   │   └── ui.js          comportamentos: toast, animação de entrada, quantidade, formulários de demonstração
+    │   ├── store/             topo/rodapé (layout.js), vídeo no scroll e um *-page.js por página da loja
+    │   └── admin/             barra lateral (layout.js), tabelas (tables.js) e um *-page.js por página do painel
+    └── video/                 vídeos da seção "Feito para rodar"
 ```
 
-Análise do site atual e pontos para confirmar com o cliente: [`../docs/analise-e-proposta.md`](../docs/analise-e-proposta.md).
+### Como as páginas funcionam
+
+- Cada HTML tem a estrutura fixa da página. As partes repetidas (cards de produto, filtros, linhas de tabela) são montadas pelo script da página a partir de `data.js`.
+- Toda página carrega o mesmo bloco de scripts de `core/` (comentado no `<head>`), depois o layout da área e o `*-page.js` dela.
+- O topo e o rodapé da loja são montados por `store/layout.js` em `#site-header` e `#site-footer`. No painel, a barra lateral e o aviso de protótipo são montados por `admin/layout.js`.
+- Os scripts são clássicos (com `defer`) e compartilham o objeto global `Carbox` (`Carbox.utils`, `Carbox.catalog`, `Carbox.templates`…), por isso a página abre até sem servidor.
+- Formulários com o atributo `data-demo-form` não enviam nada, só mostram um aviso.
+
+### Convenções
+
+- Dinheiro sempre em **centavos** (inteiros), formatado só na hora de exibir (`money()`).
+- Todo texto vindo de dados entra no HTML por `esc()`, para evitar HTML injetado.
+- Sem estilos inline: tudo por classe, com as cores e medidas em `tokens.css`. Em cada CSS, as regras responsivas ficam juntas no fim do arquivo, uma `@media` por tamanho.
+- Elementos que o JS preenche são marcados com atributos `data-*` (ex.: `data-results`), não com classes de estilo.
+
+## Próximos passos
+
+- **Tema da Tray:** levar o CSS (`assets/css`) e a estrutura dos HTML para o tema. As listas que hoje vêm de `data.js` passam a vir da Tray.
+- **Painel:** trocar as funções de `core/catalog.js`, `core/orders.js` e `core/shipping.js` por chamadas à API da Tray. Os formulários `data-demo-form` passam a gravar de verdade.
+
+## Qualidade
+
+```bash
+npm install          # só ferramentas de desenvolvimento (ESLint e Prettier)
+npm run check        # lint + formatação
+npm run format       # formata tudo
+```

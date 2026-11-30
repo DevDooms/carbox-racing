@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pedido · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../assets/js/core/utils.js" defer></script>
+    <script src="../assets/js/core/site.js" defer></script>
+    <script src="../assets/js/core/data.js" defer></script>
+    <script src="../assets/js/core/catalog.js" defer></script>
+    <script src="../assets/js/core/orders.js" defer></script>
+    <script src="../assets/js/core/cart.js" defer></script>
+    <script src="../assets/js/core/shipping.js" defer></script>
+    <script src="../assets/js/core/icons.js" defer></script>
+    <script src="../assets/js/core/templates.js" defer></script>
+    <script src="../assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="../assets/js/admin/layout.js" defer></script>
+    <script src="../assets/js/admin/tables.js" defer></script>
+    <script src="../assets/js/admin/order-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <a class="link-more" href="pedidos.html">← Pedidos</a>
+            <h1 data-code></h1>
+            <p data-dates></p>
+          </div>
+          <div class="adm-actions" data-status></div>
+        </div>
+
+        <div class="adm-grid">
+          <div>
+            <section class="panel">
+              <div class="panel-head"><h2>Itens</h2></div>
+              <div class="table-wrap">
+                <table class="table">
+                  <tbody data-items></tbody>
+                </table>
+              </div>
+              <div class="panel-body panel-totals" data-totals></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Cliente e entrega</h2>
+                <a class="btn btn-wa btn-sm" target="_blank" rel="noreferrer" data-whatsapp>WhatsApp</a>
+              </div>
+              <div class="panel-body">
+                <dl class="dl" data-customer></dl>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel adm-sticky">
+            <div class="panel-head"><h2>Atualizar</h2></div>
+            <form class="panel-body" data-demo-form data-update>
+              <label class="field">
+                <span>Status</span>
+                <select class="select" name="status"></select>
+              </label>
+              <label class="field">
+                <span>Código de rastreio</span>
+                <input class="input" name="trackingCode" placeholder="Ex.: AA123456789BR" />
+              </label>
+              <label class="field">
+                <span>Observações internas</span>
+                <textarea class="textarea" name="notes"></textarea>
+              </label>
+              <button class="btn btn-red no-arrow">Salvar</button>
+              <a class="link-more center" target="_blank" data-customer-view>Ver como o cliente ↗</a>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

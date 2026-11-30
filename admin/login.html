@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entrar no painel · Carbox Racing</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <script src="../assets/js/admin/login-page.js" defer></script>
+  </head>
+  <body>
+    <div class="login-wrap">
+      <!-- Protótipo: o formulário só leva para o painel. A autenticação real vem com a integração. -->
+      <form class="login-card" data-login>
+        <img
+          class="login-logo"
+          src="https://images.tcdn.com.br/files/442878/themes/31/img/settings/carbox_logo_ita1_loja.png"
+          alt="Carbox Racing"
+        />
+        <span class="kicker"><b>ADMIN</b> Painel da loja</span>
+        <h1>Entrar</h1>
+        <label class="field"><span>E-mail</span><input class="input" name="email" type="email" required autocomplete="username" /></label>
+        <label class="field"
+          ><span>Senha</span><input class="input" name="password" type="password" required autocomplete="current-password"
+        /></label>
+        <button class="btn btn-red">Entrar</button>
+        <p class="hint">Protótipo: qualquer e-mail e senha entram.</p>
+      </form>
+    </div>
+  </body>
+</html>

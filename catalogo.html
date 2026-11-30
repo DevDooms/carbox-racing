@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Catálogo · Carbox Racing</title>
+    <meta name="description" content="Escapamentos full, link + ponteira e acessórios para a sua moto. Filtre por marca, modelo e tipo." />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="assets/js/core/utils.js" defer></script>
+    <script src="assets/js/core/site.js" defer></script>
+    <script src="assets/js/core/data.js" defer></script>
+    <script src="assets/js/core/catalog.js" defer></script>
+    <script src="assets/js/core/orders.js" defer></script>
+    <script src="assets/js/core/cart.js" defer></script>
+    <script src="assets/js/core/shipping.js" defer></script>
+    <script src="assets/js/core/icons.js" defer></script>
+    <script src="assets/js/core/templates.js" defer></script>
+    <script src="assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="assets/js/store/layout.js" defer></script>
+    <script src="assets/js/store/catalog-page.js" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Navegação estrutural" data-crumbs></nav>
+          <h1 data-title>Catálogo</h1>
+          <p class="count" data-count></p>
+        </div>
+      </section>
+
+      <div class="container catalog">
+        <!-- Filtros: tipo e marca/modelo (links que mudam a URL) -->
+        <aside class="filters">
+          <div class="filter-group">
+            <h4>Tipo</h4>
+            <ul class="filter-list" data-type-filters></ul>
+          </div>
+          <div class="filter-group">
+            <h4>Marca e modelo</h4>
+            <ul class="filter-list" data-brand-filters></ul>
+          </div>
+        </aside>
+
+        <div>
+          <div class="toolbar">
+            <div class="chips" data-chips></div>
+            <select class="select select-compact" aria-label="Ordenar produtos" data-sort>
+              <option value="">Destaques</option>
+              <option value="novos">Lançamentos</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+            </select>
+          </div>
+          <div data-results></div>
+        </div>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

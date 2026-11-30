@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cupons · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../assets/js/core/utils.js" defer></script>
+    <script src="../assets/js/core/site.js" defer></script>
+    <script src="../assets/js/core/data.js" defer></script>
+    <script src="../assets/js/core/catalog.js" defer></script>
+    <script src="../assets/js/core/orders.js" defer></script>
+    <script src="../assets/js/core/cart.js" defer></script>
+    <script src="../assets/js/core/shipping.js" defer></script>
+    <script src="../assets/js/core/icons.js" defer></script>
+    <script src="../assets/js/core/templates.js" defer></script>
+    <script src="../assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="../assets/js/admin/layout.js" defer></script>
+    <script src="../assets/js/admin/coupons-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <span class="kicker"><b>05</b> Marketing</span>
+            <h1>Cupons</h1>
+            <p>Desconto percentual sobre os produtos (não incide no frete). Acumula com o desconto do PIX.</p>
+          </div>
+        </div>
+
+        <div class="adm-grid">
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Desconto</th>
+                    <th>Usos</th>
+                    <th>Status</th>
+                    <th aria-label="Ações"></th>
+                  </tr>
+                </thead>
+                <tbody data-rows></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Novo cupom</h2></div>
+            <form class="panel-body" data-demo-form>
+              <label class="field"><span>Código</span><input class="input" name="code" required placeholder="BLACKFRIDAY" /></label>
+              <label class="field"
+                ><span>Desconto (%)</span><input class="input" name="percent" type="number" min="1" max="90" required value="10"
+              /></label>
+              <button class="btn btn-red no-arrow">Criar cupom</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

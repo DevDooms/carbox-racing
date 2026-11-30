@@ -1,0 +1,114 @@
+/* Página de pedido e busca de pedido */
+.order-hero {
+  padding: 56px 0 32px;
+  text-align: center;
+}
+.order-hero .badge {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%);
+  margin-bottom: 22px;
+}
+.order-hero.ok .badge {
+  background: var(--ok);
+  color: #04210f;
+}
+.order-hero .kicker::after {
+  display: none;
+}
+.order-hero h1 {
+  font-size: clamp(48px, 7vw, 96px);
+}
+.order-hero p {
+  color: var(--bone-2);
+  margin-top: 10px;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 32px 0;
+  border: 1px solid var(--line);
+}
+.tl-step {
+  padding: 16px;
+  border-right: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  position: relative;
+}
+.tl-step:last-child {
+  border-right: 0;
+}
+.tl-step b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  text-transform: uppercase;
+  color: inherit;
+}
+.tl-step.done {
+  color: var(--bone);
+}
+.tl-step.done::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--red);
+}
+.tl-step.current::before {
+  background: var(--heat);
+}
+.order-hero h1 {
+  margin-top: 14px;
+}
+.timeline {
+  list-style: none;
+}
+.cart-layout-order {
+  padding-top: 0;
+  grid-template-columns: 1fr 360px;
+}
+.cart-item-compact {
+  grid-template-columns: 80px 1fr auto;
+}
+.cart-item-compact h3 {
+  font-size: 20px;
+}
+.order-address {
+  padding: 20px 0;
+  font-size: 14px;
+  color: var(--bone-2);
+}
+.order-address p {
+  margin-top: 6px;
+}
+.track-page {
+  max-width: 560px;
+  padding: 64px 20px;
+}
+.track-page h1 {
+  font-size: clamp(52px, 8vw, 96px);
+  margin: 14px 0 24px;
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 900px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+  .tl-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart-layout-order {
+    grid-template-columns: 1fr;
+  }
+}

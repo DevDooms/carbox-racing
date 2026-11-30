@@ -1,0 +1,63 @@
+/* Utilitários de espaçamento, texto e alinhamento usados nas páginas */
+.crumb {
+  display: inline-flex;
+  gap: 8px;
+}
+.crumbs-top {
+  padding-top: 24px;
+}
+.empty-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.alert-spaced {
+  margin-top: 10px;
+}
+.section-tight {
+  padding-top: 0;
+}
+.spaced-top {
+  margin-top: 48px;
+}
+.spaced-bottom {
+  margin-bottom: 24px;
+}
+.center {
+  justify-self: center;
+  justify-content: center;
+}
+.stack {
+  display: grid;
+  gap: 14px;
+}
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+.fine-print {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.price-md {
+  font-size: 26px;
+}
+.tag-pix {
+  background: var(--pix);
+  color: #04231f;
+  margin-left: 6px;
+}
+.select-compact {
+  width: auto;
+  height: 40px;
+  font-size: 13.5px;
+}
+.input-sm {
+  height: 40px;
+}
+.container-narrow {
+  max-width: 1000px;
+}

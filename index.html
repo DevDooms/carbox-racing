@@ -1,170 +1,267 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Carbox Racing · Escapamentos esportivos desde 1979</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-  <div id="header"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carbox Racing · Escapamentos esportivos desde 1979</title>
+    <meta
+      name="description"
+      content="Escapamentos full, link pipe e ponteiras em inox, titânio e fibra de carbono legítima. Fabricação própria em Embu-Guaçu/SP desde 1979."
+    />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="assets/js/core/utils.js" defer></script>
+    <script src="assets/js/core/site.js" defer></script>
+    <script src="assets/js/core/data.js" defer></script>
+    <script src="assets/js/core/catalog.js" defer></script>
+    <script src="assets/js/core/orders.js" defer></script>
+    <script src="assets/js/core/cart.js" defer></script>
+    <script src="assets/js/core/shipping.js" defer></script>
+    <script src="assets/js/core/icons.js" defer></script>
+    <script src="assets/js/core/templates.js" defer></script>
+    <script src="assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="assets/js/store/layout.js" defer></script>
+    <script src="assets/js/store/scroll-video.js" defer></script>
+    <script src="assets/js/store/home-page.js" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
 
-  <!-- Hero com seletor de moto: o cliente chega querendo "escapamento pra minha moto" -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow"><span class="flag"><i></i><i></i><i></i></span>Fabricação própria · Embu-Guaçu/SP</span>
-        <h1>O ronco certo<br>para a <em>sua moto</em></h1>
-        <p class="lead">Escapamentos full, link pipe e ponteiras em inox, titânio e fibra de carbono legítima. Feitos sob medida pela Carbox desde 1979.</p>
+    <main>
+      <!-- ========== Hero ========== -->
+      <section class="hero">
+        <div class="hero-word" aria-hidden="true">Racing</div>
+        <div class="container hero-grid">
+          <div>
+            <span class="kicker"><b>EST. 1979</b> Fabricação própria · Embu-Guaçu/SP</span>
+            <h1>
+              <span class="line"><span>O ronco</span></span>
+              <span class="line"><span>certo pra</span></span>
+              <span class="line"
+                ><span><em class="red">sua moto</em></span></span
+              >
+            </h1>
+            <p class="lead">
+              Escapamentos full, link pipe e ponteiras em inox, titânio e fibra de carbono legítima. Feitos sob medida, um a um, na nossa
+              fábrica.
+            </p>
 
-        <form class="finder" data-finder>
-          <div class="finder-title">Encontre o escapamento da sua moto</div>
-          <div class="finder-row">
-            <select class="select" name="marca"><option value="">Marca</option></select>
-            <select class="select" name="modelo" disabled><option value="">Modelo</option></select>
-            <button class="btn btn-primary">Buscar</button>
+            <!-- Seletor "Encontre sua moto": marca → modelo → catálogo filtrado -->
+            <form class="finder" action="catalogo.html" data-finder>
+              <div class="finder-head">
+                <span class="mono">Encontre o escapamento da sua moto</span>
+                <span class="dot" aria-hidden="true"></span>
+              </div>
+              <div class="finder-row">
+                <select class="select" name="marca" aria-label="Marca">
+                  <option value="">Marca</option>
+                </select>
+                <select class="select" name="modelo" aria-label="Modelo" disabled>
+                  <option value="">Modelo</option>
+                </select>
+                <button class="btn btn-red">Buscar</button>
+              </div>
+            </form>
           </div>
-        </form>
-      </div>
-      <div class="hero-img">
-        <div class="showcase">
-          <img src="https://images.tcdn.com.br/img/img_prod/442878/escapamento_esportivo_gp_tech_evo_zx4r_4171_1_f2b559403d933936a99c4131f2ae2bd9.jpg" alt="Escapamento GP Tech EVO">
+
+          <div class="hero-visual" data-hero-product>
+            <div class="plate"></div>
+            <img src="" alt="" />
+            <div class="heat-bar"></div>
+            <div class="spec spec-1"><span>Material</span><b>AISI 304</b></div>
+            <div class="spec spec-2"><span>Ponteira</span><b class="heat-text">Titânio</b></div>
+            <a href="catalogo.html" class="spec spec-3">
+              <span data-hero-tag></span>
+              <b data-hero-title></b>
+            </a>
+          </div>
         </div>
-        <a class="hero-badge" href="produto.html?id=gp-tech-evo-zx4r">
-          <span style="color:var(--muted)">Lançamento · Kawasaki ZX-4R</span>
-          <strong>GP Tech EVO</strong>
-          <span>a partir de <b>R$ 1.377,12</b></span>
-        </a>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="trust">
-    <div class="container trust-grid">
-      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>Entrega para todo o Brasil</b><span>Frete calculado no carrinho</span></div></div>
-      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Compra segura</b><span>Site protegido e pagamento certificado</span></div></div>
-      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>6x sem juros</b><span>ou 5% de desconto no PIX</span></div></div>
-      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="14" r="6"/><path d="M8 3h8l-2 5h-4z"/></svg><div><b>Garantia de 90 dias</b><span>Direto com o fabricante</span></div></div>
-    </div>
-  </section>
+      <!-- ========== Garantias ========== -->
+      <section class="proof">
+        <div class="container proof-grid">
+          <div class="proof-item">
+            <i data-icon="truck" data-size="28" data-stroke="1.6"></i>
+            <div><b>Envio para todo o Brasil</b><span>Frete calculado pelo CEP</span></div>
+          </div>
+          <div class="proof-item">
+            <i data-icon="shield" data-size="28" data-stroke="1.6"></i>
+            <div><b>Compra segura</b><span>Cartão, PIX e boleto</span></div>
+          </div>
+          <div class="proof-item">
+            <i data-icon="card" data-size="28" data-stroke="1.6"></i>
+            <div><b>6x sem juros</b><span>ou 5% de desconto no PIX</span></div>
+          </div>
+          <div class="proof-item">
+            <i data-icon="clock" data-size="28" data-stroke="1.6"></i>
+            <div><b>Garantia de 90 dias</b><span>Direto com o fabricante</span></div>
+          </div>
+        </div>
+      </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>Compre pela marca</h2><p>Mais de 10 marcas e dezenas de modelos atendidos.</p></div>
-        <a class="link-more" href="categoria.html">Ver todas →</a>
-      </div>
-      <div class="brands" id="brands"></div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>Lançamentos e destaques</h2><p>Os modelos mais procurados da temporada.</p></div>
-        <a class="link-more" href="categoria.html">Ver catálogo →</a>
-      </div>
-      <div class="grid" data-products="gp-tech-evo-zx4r,spider-zx6r-2025,gp-tech-tiger-660,pro-x-gp-crf-250,megaphone-zx4r,scorpion-gp720-zx6r-2025,shark-gp920-tiger-660,suporte-bacalhau-r3"></div>
-    </div>
-  </section>
-
-  <!-- Explica os tipos de produto: hoje o cliente precisa saber o que é "full" ou "link pipe" -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>Qual escapamento é para você?</h2><p>Entenda a diferença antes de escolher.</p></div>
-      </div>
-      <div class="types">
-        <a class="type-card" href="categoria.html?tipo=Full">
-          <img src="https://images.tcdn.com.br/img/img_prod/442878/escapamento_full_race_3x1_gp_tech_tiger_660_baixo_3203_1_a7db0769d77d8e5bdd2e3fd7fcb9c867.jpg" alt="">
-          <div class="type-info"><h3>Full</h3><span>Sistema completo, do coletor à ponteira. Máximo ganho de som e desempenho.</span></div>
-        </a>
-        <a class="type-card" href="categoria.html?tipo=Link%20%2B%20Ponteira">
-          <img src="https://images.tcdn.com.br/img/img_prod/442878/escapamento_esportivo_spider_zx6r_2025_4257_1_54935785830bf017b7387f43b56b9078.jpg" alt="">
-          <div class="type-info"><h3>Link + Ponteira</h3><span>Substitui só o silenciador original. Instalação simples, ótimo custo-benefício.</span></div>
-        </a>
-        <a class="type-card" href="categoria.html?tipo=Acess%C3%B3rios">
-          <img src="https://images.tcdn.com.br/img/img_prod/442878/suporte_racing_bacalhau_para_r3_1_20250811173332_4eb5ca9bf2da.png" alt="">
-          <div class="type-info"><h3>Acessórios</h3><span>Suportes, peças em carbono e itens de acabamento para completar o visual.</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Vídeos que avançam conforme o scroll (rua → trilha) -->
-  <section class="scroll-video" data-scroll-video>
-    <div class="sv-sticky">
-      <div class="container sv-grid">
-        <div class="sv-text">
-          <div class="sv-steps">
-            <div class="sv-step is-active">
-              <span class="eyebrow"><span class="flag"><i></i><i></i><i></i></span>Na estrada</span>
-              <h2>Feito para <em>rodar</em></h2>
-              <p>Som encorpado e visual esportivo para o dia a dia, na cidade ou na rodovia.</p>
-              <a class="btn btn-primary" href="categoria.html?tipo=Link%20%2B%20Ponteira">Ver link + ponteira</a>
+      <!-- ========== Marcas ========== -->
+      <section class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="kicker"><b>01</b> Compre pela marca</span>
+              <h2>Escolha sua<br />máquina</h2>
             </div>
-            <div class="sv-step">
-              <span class="eyebrow"><span class="flag"><i></i><i></i><i></i></span>Na trilha</span>
-              <h2>Pronto para o <em>limite</em></h2>
-              <p>Sistemas full do coletor à ponteira, para quem leva a moto até o fim.</p>
-              <a class="btn btn-primary" href="categoria.html?tipo=Full">Ver escapamentos full</a>
+            <p data-brand-summary>Mais de 10 marcas atendidas. Não achou a sua? A gente fabrica.</p>
+          </div>
+          <div class="brands reveal" data-brands></div>
+        </div>
+      </section>
+
+      <!-- ========== Destaques ========== -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="kicker"><b>02</b> Lançamentos e destaques</span>
+              <h2>Saiu do<br />forno agora</h2>
+            </div>
+            <a class="link-more" href="catalogo.html">Ver catálogo completo →</a>
+          </div>
+          <div class="reveal" data-featured></div>
+        </div>
+      </section>
+
+      <!-- ========== Tipos de escapamento ========== -->
+      <section class="section section-tight">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <span class="kicker"><b>03</b> Qual escapamento é para você?</span>
+              <h2>Full ou<br />link + ponteira?</h2>
+            </div>
+            <p>Entenda a diferença antes de escolher. Na dúvida, nossa equipe técnica indica pelo WhatsApp.</p>
+          </div>
+          <div class="types reveal">
+            <a href="catalogo.html?tipo=full" class="type-card">
+              <img
+                src="https://images.tcdn.com.br/img/img_prod/442878/escapamento_full_race_3x1_gp_tech_tiger_660_baixo_3203_1_a7db0769d77d8e5bdd2e3fd7fcb9c867.jpg"
+                alt=""
+              />
+              <span class="num">01</span>
+              <h3>Full</h3>
+              <p>Sistema completo, do coletor à ponteira. Máximo ganho de som, peso e desempenho.</p>
+              <span class="mono">Coletor + link + ponteira →</span>
+            </a>
+            <a href="catalogo.html?tipo=link" class="type-card">
+              <img
+                src="https://images.tcdn.com.br/img/img_prod/442878/escapamento_esportivo_spider_zx6r_2025_4257_1_54935785830bf017b7387f43b56b9078.jpg"
+                alt=""
+              />
+              <span class="num">02</span>
+              <h3>Link + Ponteira</h3>
+              <p>Substitui só o silenciador original. Instalação simples, ótimo custo-benefício.</p>
+              <span class="mono">Plug &amp; play →</span>
+            </a>
+            <a href="catalogo.html?tipo=acessorio" class="type-card">
+              <img
+                src="https://images.tcdn.com.br/img/img_prod/442878/suporte_racing_bacalhau_para_r3_1_20250811173332_4eb5ca9bf2da.png"
+                alt=""
+              />
+              <span class="num">03</span>
+              <h3>Acessórios</h3>
+              <p>Suportes, protetores e peças em carbono para completar o visual.</p>
+              <span class="mono">Acabamento →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== Vídeo que avança com o scroll (estrada → trilha) ========== -->
+      <section class="scroll-video" data-scroll-video>
+        <div class="sv-sticky">
+          <div class="sv-frame">
+            <video
+              class="is-active"
+              src="assets/video/estrada.mp4"
+              poster="assets/video/estrada.jpg"
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+            <video src="assets/video/trilha.mp4" poster="assets/video/trilha.jpg" muted playsinline preload="auto"></video>
+          </div>
+          <div class="container sv-content">
+            <div class="sv-steps">
+              <div class="sv-step is-active">
+                <span class="kicker"><b>01</b> Na estrada</span>
+                <h2>Feito para <span class="red">rodar</span></h2>
+                <p>Som encorpado e visual esportivo para o dia a dia, na cidade ou na rodovia.</p>
+                <a class="btn btn-red" href="catalogo.html?tipo=link">Ver link + ponteira</a>
+              </div>
+              <div class="sv-step">
+                <span class="kicker"><b>02</b> Na trilha</span>
+                <h2>Pronto pro <span class="heat-text">limite</span></h2>
+                <p>Sistemas full do coletor à ponteira, para quem leva a moto até o fim.</p>
+                <a class="btn btn-red" href="catalogo.html?tipo=full">Ver escapamentos full</a>
+              </div>
+            </div>
+            <div class="sv-rpm" aria-hidden="true">
+              <span class="mono muted">RPM</span>
+              <span class="bar"><i></i></span>
+              <span class="mono muted">MAX</span>
             </div>
           </div>
-          <div class="sv-bar"><i></i></div>
         </div>
-        <div class="sv-frame">
-          <video class="is-active" src="assets/video/estrada.mp4" poster="assets/video/estrada.jpg" muted playsinline preload="auto"></video>
-          <video src="assets/video/trilha.mp4" poster="assets/video/trilha.jpg" muted playsinline preload="auto"></video>
+      </section>
+
+      <!-- ========== Sobre ========== -->
+      <section class="section">
+        <div class="container about">
+          <div class="reveal">
+            <span class="kicker"><b>04</b> Sobre a Carbox</span>
+            <h2>Indústria brasileira de alta performance</h2>
+            <p>
+              Desde 1979 a Carbox Racing produz peças em alumínio, inox e fibra de carbono legítima, e industrializa escapamentos de alta
+              performance em fábrica própria, em Embu-Guaçu (SP). Cada peça é soldada, acabada e conferida pela mesma equipe.
+            </p>
+            <div class="stats">
+              <div class="stat"><b>1979</b><span>no mercado</span></div>
+              <div class="stat"><b data-brand-count>10+</b><span>marcas de moto</span></div>
+              <div class="stat"><b>90d</b><span>de garantia</span></div>
+            </div>
+          </div>
+          <div class="materials reveal">
+            <div class="mat m-inox"><span class="mono">AISI 304</span><b>Aço inox</b></div>
+            <div class="mat m-carbon"><span class="mono">Legítima</span><b>Fibra de carbono</b></div>
+            <div class="mat m-ti"><span class="mono">Heat-tint</span><b>Titânio degradê</b></div>
+            <div class="mat m-tin"><span class="mono">Grau 2</span><b>Titânio natural</b></div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="container about">
-      <div>
-        <span class="eyebrow"><span class="flag"><i></i><i></i><i></i></span>Sobre a Carbox</span>
-        <h2 style="font-size:clamp(32px,4vw,48px);margin-top:14px">Indústria brasileira de alta performance</h2>
-        <p>Desde 1979 a Carbox Racing produz peças em alumínio, inox e fibra de carbono legítima, e industrializa escapamentos e produtos de alta performance em fábrica própria, em Embu-Guaçu (SP).</p>
-        <div class="about-stats">
-          <div class="stat"><strong>1979</strong><span>no mercado</span></div>
-          <div class="stat"><strong>10+</strong><span>marcas de moto</span></div>
-          <div class="stat"><strong>90 dias</strong><span>de garantia</span></div>
+      <!-- ========== Chamada para o WhatsApp ========== -->
+      <section class="container reveal">
+        <div class="cta">
+          <div>
+            <h2>Não achou sua moto?</h2>
+            <p>Fale com a equipe técnica pelo WhatsApp e receba a indicação certa. A gente também fabrica sob medida.</p>
+          </div>
+          <a
+            class="btn"
+            href="https://wa.me/5511947005123?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20preciso%20de%20ajuda%20para%20escolher%20um%20escapamento."
+            target="_blank"
+            rel="noreferrer"
+            >Chamar no WhatsApp</a
+          >
         </div>
-      </div>
-      <div class="materials">
-        <div class="material m-inox">Aço inox</div>
-        <div class="material m-carbon">Fibra de carbono</div>
-        <div class="material m-ti">Titânio degradê</div>
-        <div class="material m-tin">Titânio natural</div>
-      </div>
-    </div>
-  </section>
+      </section>
+    </main>
 
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="cta-band">
-        <div>
-          <h2>Não achou sua moto?</h2>
-          <p>Fale com a nossa equipe técnica pelo WhatsApp e receba a indicação certa.</p>
-        </div>
-        <a class="btn btn-wa" href="#">Chamar no WhatsApp</a>
-      </div>
-    </div>
-  </section>
-
-  <div id="footer"></div>
-
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script src="assets/js/scroll-video.js"></script>
-  <script>
-    document.getElementById('brands').innerHTML = Object.entries(BRANDS).map(([name, b]) =>
-      `<a class="brand-card" href="categoria.html?marca=${encodeURIComponent(name)}"><img src="${b.icon}" alt="">${name}</a>`
-    ).join('');
-  </script>
-</body>
+    <div id="site-footer"></div>
+  </body>
 </html>

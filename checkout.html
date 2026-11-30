@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finalizar compra · Carbox Racing</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="assets/js/core/utils.js" defer></script>
+    <script src="assets/js/core/site.js" defer></script>
+    <script src="assets/js/core/data.js" defer></script>
+    <script src="assets/js/core/catalog.js" defer></script>
+    <script src="assets/js/core/orders.js" defer></script>
+    <script src="assets/js/core/cart.js" defer></script>
+    <script src="assets/js/core/shipping.js" defer></script>
+    <script src="assets/js/core/icons.js" defer></script>
+    <script src="assets/js/core/templates.js" defer></script>
+    <script src="assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="assets/js/store/layout.js" defer></script>
+    <script src="assets/js/store/checkout-page.js" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main>
+      <section class="page-head">
+        <div class="container">
+          <nav class="crumbs" aria-label="Navegação estrutural">
+            <span class="crumb"><a href="carrinho.html">Carrinho</a></span>
+            <span class="crumb"><span aria-hidden="true">/</span><span>Checkout</span></span>
+          </nav>
+          <h1>Finalizar compra</h1>
+          <p class="count">Protótipo de design · nenhum pagamento é processado</p>
+        </div>
+      </section>
+
+      <div class="container spaced-top" data-empty hidden></div>
+
+      <!-- Protótipo: valida e calcula, mas não cria pedido nem cobra. Na loja real, o checkout é o da Tray. -->
+      <form class="container cart-layout" data-checkout novalidate>
+        <div class="steps">
+          <p class="alert" data-error hidden></p>
+
+          <section class="step">
+            <div class="step-head">
+              <span class="n">1</span>
+              <h3>Seus dados</h3>
+            </div>
+            <div class="step-body">
+              <label class="field"><span>Nome completo</span><input class="input" name="name" required autocomplete="name" /></label>
+              <div class="row-3">
+                <label class="field"
+                  ><span>E-mail</span><input class="input" type="email" name="email" required autocomplete="email"
+                /></label>
+                <label class="field"
+                  ><span>Celular / WhatsApp</span
+                  ><input class="input" name="phone" required inputmode="tel" autocomplete="tel" data-mask="phone"
+                /></label>
+                <label class="field"
+                  ><span>CPF ou CNPJ</span><input class="input" name="doc" required inputmode="numeric" data-mask="doc"
+                /></label>
+              </div>
+            </div>
+          </section>
+
+          <section class="step">
+            <div class="step-head">
+              <span class="n">2</span>
+              <h3>Entrega</h3>
+            </div>
+            <div class="step-body">
+              <div class="row-cep">
+                <label class="field"
+                  ><span>CEP</span
+                  ><input
+                    class="input"
+                    name="cep"
+                    required
+                    inputmode="numeric"
+                    placeholder="00000-000"
+                    autocomplete="postal-code"
+                    data-mask="cep"
+                /></label>
+                <label class="field"><span>Rua</span><input class="input" name="street" required autocomplete="address-line1" /></label>
+                <label class="field"><span>Número</span><input class="input" name="number" required /></label>
+              </div>
+              <div class="row-2">
+                <label class="field"><span>Complemento</span><input class="input" name="complement" /></label>
+                <label class="field"><span>Bairro</span><input class="input" name="district" required /></label>
+              </div>
+              <div class="row-city">
+                <label class="field"><span>Cidade</span><input class="input" name="city" required /></label>
+                <label class="field"><span>UF</span><input class="input" name="state" required maxlength="2" data-mask="upper" /></label>
+              </div>
+
+              <p class="alert" data-ship-error hidden></p>
+              <div class="radio-list" data-ship-options hidden></div>
+              <p class="hint" data-ship-hint>Digite o CEP para ver as opções de frete.</p>
+            </div>
+          </section>
+
+          <section class="step">
+            <div class="step-head">
+              <span class="n">3</span>
+              <h3>Pagamento</h3>
+            </div>
+            <div class="step-body">
+              <label class="radio-card">
+                <input type="radio" name="payment" value="pix" checked />
+                <b>PIX <span class="tag tag-pix">-5%</span></b>
+                <small>Aprovação na hora. QR Code gerado no próximo passo.</small>
+                <span class="val val-pix" data-pay-pix></span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="payment" value="cartao" />
+                <b>Cartão de crédito ou boleto</b>
+                <small data-pay-card-hint></small>
+                <span class="val" data-pay-card></span>
+              </label>
+            </div>
+          </section>
+        </div>
+
+        <aside class="summary">
+          <h3>Seu pedido</h3>
+          <div class="mini-items" data-mini-items></div>
+
+          <div class="inline-form">
+            <input class="input" name="coupon" placeholder="Cupom de desconto" aria-label="Cupom de desconto" />
+            <button type="button" class="btn" data-apply-coupon>Aplicar</button>
+          </div>
+          <p class="alert" data-coupon-msg hidden></p>
+
+          <div class="sum-row"><span>Subtotal</span><span data-subtotal></span></div>
+          <div class="sum-row disc" data-row-coupon hidden><span data-coupon-label></span><span data-coupon-value></span></div>
+          <div class="sum-row disc" data-row-pix hidden><span>Desconto PIX (5%)</span><span data-pix-value></span></div>
+          <div class="sum-row"><span>Frete</span><span data-shipping>—</span></div>
+          <div class="sum-total"><span>Total</span><b data-total></b></div>
+          <div class="sum-note muted" data-installments hidden></div>
+
+          <button class="btn btn-red btn-block" data-submit disabled>Pagar com PIX</button>
+          <p class="fine-print">Protótipo: o pagamento real será feito pelo checkout da Tray.</p>
+        </aside>
+      </form>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

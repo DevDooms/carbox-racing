@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acompanhar pedido · Carbox Racing</title>
+    <meta name="description" content="Acompanhe a fabricação e a entrega do seu pedido Carbox Racing." />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="assets/js/core/utils.js" defer></script>
+    <script src="assets/js/core/site.js" defer></script>
+    <script src="assets/js/core/data.js" defer></script>
+    <script src="assets/js/core/catalog.js" defer></script>
+    <script src="assets/js/core/orders.js" defer></script>
+    <script src="assets/js/core/cart.js" defer></script>
+    <script src="assets/js/core/shipping.js" defer></script>
+    <script src="assets/js/core/icons.js" defer></script>
+    <script src="assets/js/core/templates.js" defer></script>
+    <script src="assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="assets/js/store/layout.js" defer></script>
+    <script src="assets/js/store/tracking-page.js" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
+
+    <main>
+      <div class="container track-page">
+        <span class="kicker"><b>RASTREIO</b> Meu pedido</span>
+        <h1>Cadê minha peça?</h1>
+        <form class="stack" data-lookup>
+          <p class="alert" data-not-found hidden>Não encontramos um pedido com esse código e e-mail.</p>
+          <label class="field"><span>Código do pedido</span><input class="input" name="code" required placeholder="CBX…" /></label>
+          <label class="field"><span>E-mail usado na compra</span><input class="input" name="email" type="email" required /></label>
+          <button class="btn btn-red">Ver pedido</button>
+          <p class="hint" data-example></p>
+        </form>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>

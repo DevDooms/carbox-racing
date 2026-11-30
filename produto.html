@@ -1,181 +1,122 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Produto · Carbox Racing</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body class="has-sticky">
-  <div id="header"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Produto · Carbox Racing</title>
+    <meta name="description" content="Escapamento esportivo Carbox Racing, feito sob medida em fábrica própria." />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="assets/js/core/utils.js" defer></script>
+    <script src="assets/js/core/site.js" defer></script>
+    <script src="assets/js/core/data.js" defer></script>
+    <script src="assets/js/core/catalog.js" defer></script>
+    <script src="assets/js/core/orders.js" defer></script>
+    <script src="assets/js/core/cart.js" defer></script>
+    <script src="assets/js/core/shipping.js" defer></script>
+    <script src="assets/js/core/icons.js" defer></script>
+    <script src="assets/js/core/templates.js" defer></script>
+    <script src="assets/js/core/ui.js" defer></script>
+    <!-- página -->
+    <script src="assets/js/store/layout.js" defer></script>
+    <script src="assets/js/store/product-page.js" defer></script>
+  </head>
+  <body>
+    <div id="site-header"></div>
 
-  <main class="container">
-    <nav class="breadcrumb" id="crumbs"></nav>
+    <main>
+      <div class="container" data-product>
+        <nav class="crumbs crumbs-top" aria-label="Navegação estrutural" data-crumbs></nav>
 
-    <div class="pdp">
-      <div class="gallery">
-        <div class="thumbs" id="thumbs"></div>
-        <div class="main-img"><img id="main-img" src="" alt=""></div>
-      </div>
+        <div class="pdp">
+          <!-- Galeria -->
+          <div class="gallery">
+            <div class="thumbs" data-thumbs></div>
+            <div class="stage">
+              <img data-stage src="" alt="" />
+              <span class="tag tag-red" data-tag hidden></span>
+              <span class="sku" data-sku></span>
+            </div>
+          </div>
 
-      <div class="pdp-info">
-        <span class="fit-chip" id="fit">✓ Compatível com</span>
-        <h1 id="name"></h1>
-        <div class="meta"><span id="code"></span><span>Marca: Carbox Racing</span><span>Garantia: 90 dias</span></div>
+          <!-- Compra -->
+          <div class="pdp-info">
+            <span class="card-moto" data-moto></span>
+            <h1 data-name></h1>
 
-        <div class="price-box">
-          <div class="price-from" id="from"></div>
-          <div class="price" id="price"></div>
-          <div class="installments" id="inst"></div>
-          <div class="pix-line">PIX <b id="pix"></b> <span style="color:var(--muted)">(5% de desconto)</span></div>
+            <div class="price-block">
+              <span class="price-old" data-price-old hidden></span>
+              <span class="price" data-price></span>
+              <span class="pix-line"><span class="tag">PIX -5%</span><span data-price-pix></span></span>
+              <span class="price-inst" data-price-inst></span>
+            </div>
+
+            <div class="opt" data-options hidden>
+              <div class="opt-label"><span data-option-label>Material da ponteira</span> <b data-option-current>Escolha uma opção</b></div>
+              <div class="swatches" role="radiogroup" data-swatches></div>
+              <p class="alert alert-spaced" data-option-error hidden></p>
+            </div>
+
+            <div class="buy">
+              <div data-qty-slot></div>
+              <button class="btn btn-red" type="button" data-add>Adicionar ao carrinho</button>
+            </div>
+
+            <div class="lead-time">
+              <i data-icon="clock"></i>
+              <span data-lead-time></span>
+            </div>
+
+            <!-- Calculadora de frete (simulada) -->
+            <div class="ship-calc">
+              <span class="mono muted">Calcular frete e prazo</span>
+              <form data-ship-form>
+                <input class="input" inputmode="numeric" placeholder="00000-000" aria-label="CEP" name="cep" />
+                <button class="btn">Calcular</button>
+              </form>
+              <p class="alert alert-spaced" data-ship-error hidden></p>
+              <div class="ship-opts" data-ship-results></div>
+            </div>
+          </div>
         </div>
 
-        <!-- Hoje é um <select> "Selecione"; aqui vira escolha visual -->
-        <div class="opt-label">Material da ponteira <span id="mat-name">Escolha uma opção</span></div>
-        <div class="swatches" id="swatches">
-          <button class="swatch" data-m="Aço inox"><i class="m-inox"></i>Aço inox</button>
-          <button class="swatch" data-m="Fibra de carbono"><i class="m-carbon"></i>Carbono</button>
-          <button class="swatch" data-m="Titânio degradê"><i class="m-ti"></i>Ti degradê</button>
-          <button class="swatch" data-m="Titânio natural"><i class="m-tin"></i>Ti natural</button>
+        <!-- Descrição e ficha técnica -->
+        <section class="tabs">
+          <div class="tabs-grid">
+            <div>
+              <h3>Descrição</h3>
+              <p data-description></p>
+            </div>
+            <div>
+              <h3>Ficha técnica</h3>
+              <table class="spec-table">
+                <tbody data-specs></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="section" data-related-section hidden>
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="kicker"><b>+</b> Você também pode gostar</span>
+              <h2 data-related-title>Mais para<br />sua moto</h2>
+            </div>
+          </div>
+          <div data-related></div>
         </div>
+      </section>
+    </main>
 
-        <div class="buy-row">
-          <div class="qty"><button data-q="-1" aria-label="Menos">−</button><input id="qty" value="1" inputmode="numeric"><button data-q="1" aria-label="Mais">+</button></div>
-          <button class="btn btn-primary" id="buy">Adicionar ao carrinho</button>
-        </div>
-        <a class="btn btn-ghost btn-block" href="#" style="margin-top:10px">Tirar dúvida no WhatsApp</a>
-
-        <div class="lead-time">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><b>Fabricado sob encomenda</b><small>Produção em até 20 dias úteis + prazo do frete. Cada peça é feita para o seu modelo.</small></div>
-        </div>
-
-        <form class="shipping" id="ship">
-          <input placeholder="Calcule o frete: digite seu CEP" inputmode="numeric" maxlength="9">
-          <button class="btn btn-ghost" style="height:44px">Calcular</button>
-        </form>
-        <div class="ship-result" id="ship-result"></div>
-      </div>
-    </div>
-
-    <div class="tabs">
-      <div class="tab-nav">
-        <button class="active" data-tab="desc">Descrição</button>
-        <button data-tab="box">O que vem na caixa</button>
-        <button data-tab="spec">Ficha técnica</button>
-        <button data-tab="inst">Instalação e garantia</button>
-      </div>
-      <div class="tab-panel active" id="tab-desc">
-        <p id="desc"></p>
-        <p style="margin-top:12px">A Carbox Racing, atuante desde 1979, é referência na produção de peças em alumínio, inox e fibra de carbono legítima e na industrialização de escapamentos e produtos de alta performance.</p>
-      </div>
-      <div class="tab-panel" id="tab-box">
-        <div class="in-box">
-          <div>01 ponteira no material escolhido</div>
-          <div>01 link pipe em aço inox 304</div>
-          <div>Molas para fixação</div>
-          <div>01 esticador de molas</div>
-          <div>01 bisnaga de silicone para vedação</div>
-          <div>01 adesivo Carbox</div>
-        </div>
-      </div>
-      <div class="tab-panel" id="tab-spec">
-        <table class="spec">
-          <tr><td>Código</td><td id="spec-code"></td></tr>
-          <tr><td>Moto</td><td id="spec-moto"></td></tr>
-          <tr><td>Tipo</td><td id="spec-type"></td></tr>
-          <tr><td>Marca</td><td>Carbox Racing</td></tr>
-          <tr><td>Garantia</td><td>90 dias após o recebimento do produto</td></tr>
-        </table>
-      </div>
-      <div class="tab-panel" id="tab-inst">
-        <p>Espaço para orientações de instalação (vídeo ou passo a passo), política de garantia e trocas. Conteúdo a ser fornecido pela Carbox.</p>
-      </div>
-    </div>
-
-    <section class="section" style="padding-bottom:0">
-      <div class="section-head"><h2>Para a mesma moto</h2></div>
-      <div class="grid" id="related"></div>
-    </section>
-  </main>
-
-  <div class="sticky-buy">
-    <div><div class="installments">6x sem juros</div><div class="price" id="sticky-price"></div></div>
-    <button class="btn btn-primary" onclick="document.getElementById('buy').click()">Comprar</button>
-  </div>
-
-  <div id="footer"></div>
-
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/app.js"></script>
-  <script>
-    const p = byId(qs.get('id')) || PRODUCTS[0];
-    const $ = id => document.getElementById(id);
-    document.title = `${p.name} ${p.moto} · Carbox Racing`;
-
-    $('crumbs').innerHTML = `<a href="index.html">Início</a><span>/</span><a href="categoria.html?marca=${p.brand}">${p.brand}</a><span>/</span><a href="categoria.html?tipo=${encodeURIComponent(p.type)}">${p.type}</a><span>/</span><span style="opacity:1">${p.name}</span>`;
-    $('fit').textContent = `✓ Compatível com ${p.moto}`;
-    $('name').textContent = p.name;
-    $('code').textContent = p.id === 'gp-tech-evo-zx4r' ? 'Cód. 4171' : 'Cód. —';
-    $('from').textContent = `De ${fmt(p.from)}  ·  -${off(p)}%`;
-    $('price').textContent = fmt(p.price);
-    $('sticky-price').textContent = fmt(p.price);
-    $('inst').textContent = `ou 6x de ${fmt(p.price / 6)} sem juros no cartão`;
-    $('pix').textContent = fmt(pix(p.price));
-    $('desc').textContent = `${p.name} para ${p.moto}, linha ${p.type}. Produzido pela Carbox Racing em fábrica própria, com acabamento no material de sua escolha.`;
-    $('spec-code').textContent = $('code').textContent.replace('Cód. ', '');
-    $('spec-moto').textContent = p.moto;
-    $('spec-type').textContent = p.type;
-
-    // Galeria
-    const setImg = i => {
-      $('main-img').src = p.images[i];
-      $('main-img').alt = p.name;
-      document.querySelectorAll('#thumbs button').forEach((b, j) => b.classList.toggle('active', i === j));
-    };
-    $('thumbs').innerHTML = p.images.map((src, i) => `<button data-i="${i}"><img src="${src}" alt=""></button>`).join('');
-    $('thumbs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setImg(+b.dataset.i); });
-    setImg(0);
-
-    // Material
-    let material = '';
-    const isAcc = p.type === 'Acessórios';
-    if (isAcc) { $('swatches').remove(); document.querySelector('.opt-label').remove(); document.querySelector('.in-box').innerHTML = '<div>01 ' + p.name.toLowerCase() + '</div>'; }
-    $('swatches')?.addEventListener('click', e => {
-      const b = e.target.closest('.swatch'); if (!b) return;
-      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s === b));
-      material = b.dataset.m; $('mat-name').textContent = material;
-    });
-
-    // Quantidade e compra
-    document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
-      $('qty').value = Math.max(1, (+$('qty').value || 1) + +b.dataset.q);
-    }));
-    $('buy').addEventListener('click', () => {
-      if (!isAcc && !material) { toast('Escolha o material da ponteira'); $('swatches').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      Cart.add(p.id, material || '—', Math.max(1, +$('qty').value || 1));
-      toast('Adicionado ao carrinho ✓');
-      setTimeout(() => location.href = 'carrinho.html', 700);
-    });
-
-    // Frete (simulado)
-    $('ship').addEventListener('submit', e => {
-      e.preventDefault();
-      $('ship-result').innerHTML = 'Simulação: no site real, aqui aparecem as opções de frete da Tray (PAC, SEDEX, transportadora) com preço e prazo.';
-    });
-
-    // Abas
-    document.querySelectorAll('.tab-nav button').forEach(b => b.addEventListener('click', () => {
-      document.querySelectorAll('.tab-nav button').forEach(x => x.classList.toggle('active', x === b));
-      document.querySelectorAll('.tab-panel').forEach(x => x.classList.toggle('active', x.id === 'tab-' + b.dataset.tab));
-    }));
-
-    // Relacionados: mesma moto primeiro, depois mesma marca
-    const rel = PRODUCTS.filter(x => x.id !== p.id).sort((a, b) => (b.moto === p.moto) - (a.moto === p.moto) || (b.brand === p.brand) - (a.brand === p.brand)).slice(0, 4);
-    $('related').innerHTML = rel.map(cardHTML).join('');
-  </script>
-</body>
+    <div id="site-footer"></div>
+  </body>
 </html>
