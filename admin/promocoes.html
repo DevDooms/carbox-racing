@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Promoções e avisos · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/painel.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../compartilhado/js/utils.js" defer></script>
+    <script src="../compartilhado/js/site.js" defer></script>
+    <script src="../compartilhado/js/data.js" defer></script>
+    <script src="../compartilhado/js/catalog.js" defer></script>
+    <script src="../compartilhado/js/orders.js" defer></script>
+    <script src="../compartilhado/js/cart.js" defer></script>
+    <script src="../compartilhado/js/shipping.js" defer></script>
+    <script src="../compartilhado/js/icons.js" defer></script>
+    <script src="../compartilhado/js/templates.js" defer></script>
+    <script src="../compartilhado/js/ui.js" defer></script>
+    <!-- página -->
+    <script src="js/admin-data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/tables.js" defer></script>
+    <script src="js/promotions-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <span class="kicker"><b>06</b> Marketing</span>
+            <h1>Promoções e avisos</h1>
+            <p>O que aparece em destaque na loja: promoção relâmpago, frete grátis e a faixa de avisos do topo.</p>
+          </div>
+        </div>
+
+        <form class="adm-grid spaced-bottom" data-demo-form>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Promoção relâmpago</h2>
+              <span class="mono muted">Carrossel do topo da home</span>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th aria-label="Incluir"></th>
+                    <th aria-label="Foto"></th>
+                    <th>Produto</th>
+                    <th class="num">Preço</th>
+                    <th>Desconto</th>
+                  </tr>
+                </thead>
+                <tbody data-flash-rows></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel adm-sticky">
+            <div class="panel-head"><h2>Período</h2></div>
+            <div class="panel-body">
+              <label class="field"
+                ><span>Começa em</span><input class="input" type="datetime-local" name="start" value="2026-11-30T00:00"
+              /></label>
+              <label class="field"
+                ><span>Termina em</span><input class="input" type="datetime-local" name="end" value="2026-11-30T23:59"
+              /></label>
+              <label class="field"
+                ><span>Desconto para os selecionados (%)</span
+                ><input class="input" type="number" name="percent" min="1" max="90" value="15"
+              /></label>
+              <p class="cell-sub">Os preços voltam ao normal sozinhos quando o contador da home zera.</p>
+              <button class="btn btn-red no-arrow">Salvar promoção</button>
+            </div>
+          </section>
+        </form>
+
+        <div class="adm-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Faixa de avisos do topo</h2>
+              <span class="mono muted">Uma frase por linha</span>
+            </div>
+            <form class="panel-body" data-demo-form>
+              <textarea class="textarea" rows="6" data-ticker aria-label="Avisos da faixa"></textarea>
+              <div class="ticker-preview" aria-label="Prévia"><div data-ticker-preview></div></div>
+              <button class="btn btn-red no-arrow">Salvar avisos</button>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Frete grátis</h2></div>
+            <form class="panel-body" data-demo-form>
+              <label class="check"><input type="checkbox" name="enabled" /> Ativar frete grátis</label>
+              <label class="field"
+                ><span>Para compras acima de (R$)</span><input class="input" name="min" inputmode="decimal" value="2.500,00"
+              /></label>
+              <label class="field">
+                <span>Regiões</span>
+                <select class="select" name="region">
+                  <option>Todo o Brasil</option>
+                  <option>Sul e Sudeste</option>
+                  <option>Só São Paulo</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Transportadora usada</span>
+                <select class="select" name="service">
+                  <option>Correios PAC</option>
+                  <option>Jadlog .Package</option>
+                </select>
+              </label>
+              <button class="btn btn-red no-arrow">Salvar regra</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
