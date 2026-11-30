@@ -1,5 +1,5 @@
 // Dados e cálculos só do painel: prazo de produção, clientes, relatórios e as
-// alterações de demonstração (status, rastreio, etapa) guardadas no navegador.
+// alterações de demonstração (status, rastreio, observações) guardadas no navegador.
 // Ponto de troca: na integração, `saveOrder` vira um PUT na API da Tray e o resto
 // passa a ler os pedidos e clientes que vêm de lá.
 (function (Carbox) {
@@ -9,9 +9,6 @@
 
   // "Hoje" fixo para os prazos baterem com os pedidos de exemplo.
   const TODAY = new Date(2026, 10, 30, 12, 0);
-
-  // Etapas da fábrica dentro de "Em produção" (não existem na Tray: ficam só no painel).
-  const PRODUCTION_STEPS = ['Corte e dobra', 'Solda', 'Acabamento', 'Conferência e embalagem'];
 
   // ---------- alterações de demonstração ----------
   function readStore() {
@@ -30,7 +27,7 @@
   }
   const resetDemo = () => writeStore({});
 
-  /** Grava status, rastreio, observações ou etapa de um pedido. */
+  /** Grava status, rastreio ou observações de um pedido. */
   function saveOrder(id, changes) {
     const store = readStore();
     store[id] = { ...store[id], ...changes };
@@ -152,7 +149,6 @@
 
   Carbox.adminData = {
     TODAY,
-    PRODUCTION_STEPS,
     saveOrder,
     resetDemo,
     productionInfo,

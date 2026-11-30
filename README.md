@@ -45,7 +45,7 @@ Depois abra http://localhost:5500 (abre a loja em `/loja/`). O painel fica em ht
 | `loja/404.html`                              | Página não encontrada                                                                                                |
 | `admin/index.html`                           | Visão geral: faturamento de 30 dias, fila de produção, alertas de prazo, gráfico de 14 dias, últimos pedidos         |
 | `admin/pedidos.html`, `admin/pedido.html`    | Lista com filtro por status e busca; detalhe com itens, cliente, prazo de fabricação, status e rastreio              |
-| `admin/producao.html`                        | Fila de produção (A iniciar → Em produção → Enviados), prazo em dias úteis, etapa da fábrica, peças por material     |
+| `admin/producao.html`                        | Fila de produção (A iniciar → Em produção → Enviados), prazo em dias úteis, peças por material                       |
 | `admin/clientes.html`, `admin/cliente.html`  | Clientes montados a partir dos pedidos: total comprado, motos que têm, histórico e atalho para o WhatsApp            |
 | `admin/produtos.html`, `admin/produto.html`  | Lista e formulário (fotos, variações, preço, estoque, prazo, medidas para frete, categorias, motos compatíveis, SEO) |
 | `admin/estoque.html`                         | Edição rápida de preço, preço riscado, estoque, prazo e visibilidade de vários produtos                              |
@@ -55,7 +55,7 @@ Depois abra http://localhost:5500 (abre a loja em `/loja/`). O painel fica em ht
 | `admin/configuracoes.html`                   | Dados da loja, prazos de produção, passos da integração com a Tray, pagamento/frete (só leitura), usuários           |
 | `admin/login.html`                           | Tela de login (visual)                                                                                               |
 
-No painel, a maioria dos botões de salvar só mostra um aviso. As exceções, para a demonstração ficar viva, são a Produção (mover pedidos e trocar a etapa) e o "Salvar" do pedido: gravam no navegador (`localStorage`) e valem em todas as telas. "Resetar demonstração", na barra lateral, desfaz tudo. Os prazos usam 30/11/2026 como "hoje" para baterem com os pedidos de exemplo.
+No painel, a maioria dos botões de salvar só mostra um aviso. As exceções, para a demonstração ficar viva, são a Produção (mover pedidos entre as colunas) e o "Salvar" do pedido: gravam no navegador (`localStorage`) e valem em todas as telas. "Resetar demonstração", na barra lateral, desfaz tudo. Os prazos usam 30/11/2026 como "hoje" para baterem com os pedidos de exemplo.
 
 ## Estrutura
 
@@ -119,7 +119,7 @@ Cada parte do projeto tem a sua pasta. A loja (site do cliente) fica toda em `lo
 ## Próximos passos
 
 - **Tema da Tray:** levar a pasta `loja/` (com o CSS de `compartilhado/css`) para o tema. As listas que hoje vêm de `data.js` passam a vir da Tray.
-- **Painel:** trocar as funções de `compartilhado/js/catalog.js`, `orders.js`, `shipping.js` e `admin/js/admin-data.js` por chamadas à API da Tray (via um backend, para a chave da API não ficar no navegador). Os formulários `data-demo-form` passam a gravar de verdade. A etapa da fábrica e as motos compatíveis não existem na Tray: precisam de um banco próprio do painel.
+- **Painel:** trocar as funções de `compartilhado/js/catalog.js`, `orders.js`, `shipping.js` e `admin/js/admin-data.js` por chamadas à API da Tray (via um backend, para a chave da API não ficar no navegador). Os formulários `data-demo-form` passam a gravar de verdade. As motos compatíveis não existem na Tray: precisam de um banco próprio do painel.
 
 ## Qualidade
 

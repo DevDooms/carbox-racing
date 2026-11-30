@@ -3,7 +3,7 @@
 (function (Carbox) {
   'use strict';
   const { $, esc } = Carbox.utils;
-  const { productionInfo, inProduction, saveOrder, PRODUCTION_STEPS, dayDiff, TODAY } = Carbox.adminData;
+  const { productionInfo, inProduction, saveOrder, dayDiff, TODAY } = Carbox.adminData;
   const { toast } = Carbox.ui;
 
   const fmtDate = (d) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
@@ -40,15 +40,7 @@
     if (o.status === 'pago') {
       actions = `<button type="button" class="btn btn-red btn-sm no-arrow" data-move="${o.id}" data-to="em_producao">Iniciar produção →</button>`;
     } else if (o.status === 'em_producao') {
-      const step = o.productionStep ?? 0;
-      actions = `
-        <label class="prod-step">
-          <span class="mono">Etapa</span>
-          <select class="select" data-step="${o.id}">
-            ${PRODUCTION_STEPS.map((s, i) => `<option value="${i}" ${i === step ? 'selected' : ''}>${i + 1}. ${s}</option>`).join('')}
-          </select>
-        </label>
-        <button type="button" class="btn btn-sm no-arrow" data-move="${o.id}" data-to="enviado">Marcar como enviado</button>`;
+      actions = `<button type="button" class="btn btn-sm no-arrow" data-move="${o.id}" data-to="enviado">Marcar como enviado</button>`;
     }
     const notes = o.notes ? `<p class="prod-note">“${esc(o.notes)}”</p>` : '';
     return `
@@ -108,7 +100,7 @@
       </section>`;
     $('[data-board]').innerHTML =
       column('A iniciar', toStart, 'Ordenado pelo prazo mais próximo') +
-      column('Em produção', making, 'Atualize a etapa conforme a peça avança') +
+      column('Em produção', making, 'Na bancada agora') +
       column('Enviados', shipped, 'Últimos envios');
   }
 
@@ -117,15 +109,9 @@
     if (!btn) return;
     const id = Number(btn.dataset.move);
     const to = btn.dataset.to;
-    saveOrder(id, to === 'em_producao' ? { status: to, productionStep: 0 } : { status: to });
+    saveOrder(id, { status: to });
     toast(to === 'enviado' ? 'Pedido marcado como enviado. Informe o rastreio no pedido.' : 'Produção iniciada.');
     render();
-  });
-  $('[data-board]').addEventListener('change', (e) => {
-    const sel = e.target.closest('[data-step]');
-    if (!sel) return;
-    saveOrder(Number(sel.dataset.step), { productionStep: Number(sel.value) });
-    toast(`Etapa atualizada: ${esc(PRODUCTION_STEPS[sel.value])}`);
   });
 
   render();

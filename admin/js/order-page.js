@@ -18,15 +18,11 @@
   $('[data-status]').innerHTML = Carbox.templates.statusPill(order.status);
 
   // Prazo de produção (só enquanto o pedido está na fábrica).
-  const { productionInfo, inProduction, saveOrder, PRODUCTION_STEPS } = Carbox.adminData;
+  const { productionInfo, inProduction, saveOrder } = Carbox.adminData;
   if (inProduction(order)) {
     const info = productionInfo(order);
-    const step = order.status === 'em_producao' ? ` · etapa: ${PRODUCTION_STEPS[order.productionStep ?? 0]}` : '';
     const late = info.late ? ` (<span class="red">atrasado ${-info.daysLeft}d</span>)` : '';
-    $('[data-dates]').insertAdjacentHTML(
-      'afterend',
-      `<p>Fabricação até <b>${info.dueAt.toLocaleDateString('pt-BR')}</b>${late}${esc(step)}</p>`,
-    );
+    $('[data-dates]').insertAdjacentHTML('afterend', `<p>Fabricação até <b>${info.dueAt.toLocaleDateString('pt-BR')}</b>${late}</p>`);
   }
 
   // ---------- itens e totais ----------
