@@ -560,12 +560,24 @@
 .sv-frame video.is-active {
   opacity: 1;
 }
+<<<<<<< HEAD
 /* sombra só atrás do texto (esquerda) e uma faixa curta embaixo para emendar com a próxima seção */
+=======
+/* leve escurecida no vídeo todo, sombra mais forte atrás do texto (esquerda)
+   e uma faixa curta embaixo para emendar com a próxima seção */
+>>>>>>> refs/remotes/origin/main
 .sv-frame::after {
   content: '';
   position: absolute;
   inset: 0;
+<<<<<<< HEAD
   background: linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%), linear-gradient(0deg, var(--ink), transparent 14%);
+=======
+  background:
+    linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%),
+    linear-gradient(0deg, var(--ink), transparent 14%),
+    #09090a59;
+>>>>>>> refs/remotes/origin/main
 }
 .sv-content {
   position: relative;
@@ -574,6 +586,15 @@
   /* com menos sombra no vídeo, o texto precisa de um contorno suave para continuar legível */
   text-shadow: 0 1px 14px #000c;
 }
+<<<<<<< HEAD
+=======
+/* texto com degradê é transparente por dentro: o text-shadow apareceria através das letras
+   e deixaria tudo borrado. Nele a sombra vai por fora, com drop-shadow. */
+.sv-content .heat-text {
+  text-shadow: none;
+  filter: drop-shadow(0 2px 10px #000a);
+}
+>>>>>>> refs/remotes/origin/main
 .sv-content .mono,
 .sv-content .kicker {
   color: var(--bone-2);
