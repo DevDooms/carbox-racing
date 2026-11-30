@@ -30,7 +30,7 @@
     $('[data-title]').textContent = product.name;
     $('[data-submit]').textContent = 'Salvar alterações';
     const storeLink = $('[data-store-link]');
-    storeLink.href = `../produto.html?slug=${encodeURIComponent(product.slug)}`;
+    storeLink.href = `../loja/produto.html?slug=${encodeURIComponent(product.slug)}`;
     storeLink.hidden = false;
 
     f.name.value = product.name;

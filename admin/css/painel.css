@@ -1,0 +1,9 @@
+/*
+ * Carbox Racing — CSS do painel administrativo
+ * Usa a mesma base da loja (compartilhado/css) e acrescenta o admin.css.
+ */
+@import url('../../compartilhado/css/tokens.css');
+@import url('../../compartilhado/css/base.css');
+@import url('../../compartilhado/css/components.css');
+@import url('../../compartilhado/css/utilities.css');
+@import url('admin.css');

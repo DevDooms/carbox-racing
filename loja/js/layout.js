@@ -5,7 +5,7 @@
   const { esc } = Carbox.utils;
   const { SITE, TRAY, whatsappLink } = Carbox.site;
   const { icon, brandIcon, hydrateIcons } = Carbox.icons;
-  const PAY_IMG = 'assets/img/pagamento/';
+  const PAY_IMG = 'img/pagamento/';
 
   const TICKER = [
     '5% OFF no PIX',

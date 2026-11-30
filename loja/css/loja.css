@@ -1,19 +1,19 @@
 /*
- * Carbox Racing — sistema visual
+ * Carbox Racing — CSS do site do cliente (loja)
  * Direção: "box de corrida / ficha técnica". Carbono escuro, vermelho Carbox,
  * tipografia condensada de pista e o degradê vermelho → branco → verde como assinatura.
  *
- * Cada área tem seu arquivo nesta pasta. A ordem importa: tokens → base → componentes → páginas.
+ * A base (cores, tipografia, componentes) fica em compartilhado/css e também é usada pelo painel.
+ * A ordem importa: tokens → base → componentes → páginas.
  * As fontes (Saira Extra Condensed, Archivo, JetBrains Mono) são carregadas no <head> de cada página.
  */
-@import url('tokens.css');
-@import url('base.css');
-@import url('components.css');
-@import url('utilities.css');
+@import url('../../compartilhado/css/tokens.css');
+@import url('../../compartilhado/css/base.css');
+@import url('../../compartilhado/css/components.css');
+@import url('../../compartilhado/css/utilities.css');
 @import url('layout.css');
 @import url('home.css');
 @import url('catalog.css');
 @import url('product.css');
 @import url('cart.css');
 @import url('help.css');
-@import url('admin.css');

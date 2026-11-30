@@ -5,7 +5,7 @@
 //
 // Na Tray: o HTML vira o snippet elements/snippets/cart.html, os itens vêm de /web_api/cart/
 // (sessão no atributo data-session do <html>) e "Finalizar compra" usa {{ links.cart }}.
-// No protótipo: os itens vêm do carrinho salvo no navegador (core/cart.js).
+// No protótipo: os itens vêm do carrinho salvo no navegador (compartilhado/js/cart.js).
 (function (Carbox) {
   'use strict';
   const { $, esc, money, pixPrice, installment, MAX_INSTALLMENTS } = Carbox.utils;

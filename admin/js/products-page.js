@@ -31,7 +31,7 @@
           <td>${stockCell(p)}</td>
           <td class="num"><b>${money(p.price)}</b>${oldPrice}</td>
           <td><span class="pill ${p.active ? 'on' : 'off'}">${p.active ? 'Ativo' : 'Oculto'}</span></td>
-          <td class="num"><a class="link-more" href="../produto.html?slug=${encodeURIComponent(p.slug)}" target="_blank">Ver ↗</a></td>
+          <td class="num"><a class="link-more" href="../loja/produto.html?slug=${encodeURIComponent(p.slug)}" target="_blank">Ver ↗</a></td>
         </tr>`;
     })
     .join('');

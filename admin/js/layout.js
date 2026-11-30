@@ -24,7 +24,7 @@
       <a href="index.html" class="logo"><img src="${SITE.logo}" alt="${SITE.name}" /><span>PAINEL</span></a>
       <nav class="adm-nav" aria-label="Painel">${links}</nav>
       <div class="bottom">
-        <a class="adm-link" href="../index.html" target="_blank">Ver loja ↗</a>
+        <a class="adm-link" href="../loja/index.html" target="_blank">Ver loja ↗</a>
         <a class="adm-link" href="login.html">Sair</a>
       </div>`;
   }

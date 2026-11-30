@@ -5,7 +5,7 @@
   'use strict';
   const { esc, money, pixPrice, installment, discountPercent, formatCep, MAX_INSTALLMENTS, STATUS_LABEL } = Carbox.utils;
 
-  const PLACEHOLDER = 'assets/video/estrada.jpg';
+  const PLACEHOLDER = 'video/estrada.jpg'; // relativo às páginas da loja
 
   // ---------- produto ----------
   function productCard(p) {

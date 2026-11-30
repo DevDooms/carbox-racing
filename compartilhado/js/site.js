@@ -20,7 +20,7 @@
       { key: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/channel/UC2nEXhdCtDWrrmCuZ5aJYJA' },
       { key: 'x', label: 'X (Twitter)', url: 'https://twitter.com/CarboxR' },
     ],
-    // Ícones em assets/img/pagamento (Shopify payment_icons, licença MIT)
+    // Ícones em loja/img/pagamento (Shopify payment_icons, licença MIT)
     payments: [
       { name: 'PIX', icon: 'pix.svg' },
       { name: 'Visa', icon: 'visa.svg' },
