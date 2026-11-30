@@ -44,20 +44,31 @@
           <div class="adm-actions">
             <span class="pill off">Fonte: dados de exemplo</span>
             <span class="pill off">API Tray: a conectar</span>
+            <!-- Mostrar/esconder blocos da visão geral (a escolha fica salva no navegador) -->
+            <div class="dash-custom" data-dash-custom>
+              <button type="button" class="btn btn-sm no-arrow" aria-expanded="false" aria-controls="dash-custom-menu">
+                Personalizar visão
+              </button>
+              <div class="dash-custom-menu" id="dash-custom-menu" hidden>
+                <p class="dash-custom-title">Mostrar na visão geral</p>
+                <div data-dash-options></div>
+                <button type="button" class="link-btn" data-dash-show-all>Mostrar tudo</button>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="kpis" data-kpis></div>
 
         <div class="dash-grid">
-          <section class="panel">
+          <section class="panel" data-dash-block="producao">
             <div class="panel-head">
               <h2>Atenção na produção</h2>
               <a class="link-more" href="producao.html">Abrir produção →</a>
             </div>
             <div data-alerts></div>
           </section>
-          <section class="panel">
+          <section class="panel" data-dash-block="grafico">
             <div class="panel-head">
               <h2>Faturamento · 14 dias</h2>
               <a class="link-more" href="relatorios.html">Relatórios →</a>
@@ -68,13 +79,17 @@
           </section>
         </div>
 
-        <section class="panel">
+        <section class="panel" data-dash-block="pedidos">
           <div class="panel-head">
             <h2>Últimos pedidos</h2>
             <a class="link-more" href="pedidos.html">Ver todos →</a>
           </div>
           <div data-orders></div>
         </section>
+
+        <p class="panel-empty dash-all-hidden" data-dash-empty hidden>
+          Todos os blocos estão escondidos. Use "Personalizar visão" para mostrar de novo.
+        </p>
       </main>
     </div>
   </body>

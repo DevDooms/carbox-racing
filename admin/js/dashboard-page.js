@@ -1,4 +1,5 @@
 // Visão geral do painel: indicadores, alertas de produção, faturamento de 14 dias e últimos pedidos.
+// O botão "Personalizar visão" esconde os blocos que a pessoa não quer ver (salvo no navegador).
 (function (Carbox) {
   'use strict';
   const { $, esc, money } = Carbox.utils;
@@ -11,22 +12,27 @@
   const late = queue.filter((o) => productionInfo(o).late);
 
   const kpis = [
-    { label: 'Faturamento · 30 dias', value: money(revenue), hint: `${month.length} pedidos pagos` },
-    { label: 'Ticket médio', value: money(month.length ? Math.round(revenue / month.length) : 0), hint: 'por pedido pago' },
+    { key: 'faturamento', label: 'Faturamento · 30 dias', value: money(revenue), hint: `${month.length} pedidos pagos` },
+    { key: 'ticket', label: 'Ticket médio', value: money(month.length ? Math.round(revenue / month.length) : 0), hint: 'por pedido pago' },
     {
+      key: 'fila',
       label: 'Fila de produção',
       value: queue.length,
       hint: late.length ? `${late.length} atrasado(s)` : 'nenhum atrasado',
       highlight: true,
     },
     {
+      key: 'aguardando',
       label: 'Aguardando pagamento',
       value: orders.filter((o) => o.status === 'aguardando_pagamento').length,
       hint: `${Carbox.catalog.listProducts().length} produtos ativos`,
     },
   ];
   $('[data-kpis]').innerHTML = kpis
-    .map((k) => `<div class="kpi${k.highlight ? ' hl' : ''}"><span>${k.label}</span><b>${k.value}</b><small>${k.hint}</small></div>`)
+    .map(
+      (k) =>
+        `<div class="kpi${k.highlight ? ' hl' : ''}" data-dash-block="${k.key}"><span>${k.label}</span><b>${k.value}</b><small>${k.hint}</small></div>`,
+    )
     .join('');
 
   // Atrasados primeiro, depois os que vencem em até 3 dias.
@@ -58,4 +64,100 @@
     .join('');
 
   $('[data-orders]').innerHTML = Carbox.adminTables.ordersTable(orders.slice(0, 8));
+
+  initCustomize();
+
+  // ---------- personalizar visão: mostrar/esconder blocos ----------
+  function initCustomize() {
+    const KEY = 'carbox-admin-dash-hidden';
+    const groups = [
+      { title: 'Indicadores', items: kpis.map((k) => ({ key: k.key, label: k.label })) },
+      {
+        title: 'Quadros',
+        items: [
+          { key: 'producao', label: 'Atenção na produção' },
+          { key: 'grafico', label: 'Faturamento · 14 dias' },
+          { key: 'pedidos', label: 'Últimos pedidos' },
+        ],
+      },
+    ];
+
+    const read = () => {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(KEY)) || []);
+      } catch {
+        return new Set();
+      }
+    };
+    const hidden = read();
+    const save = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...hidden]));
+      } catch {
+        // sem armazenamento (aba anônima etc.): vale só até recarregar
+      }
+    };
+
+    const box = $('[data-dash-custom]');
+    const btn = $('button', box);
+    const menu = $('.dash-custom-menu', box);
+    $('[data-dash-options]', box).innerHTML = groups
+      .map(
+        (g) => `
+        <fieldset class="dash-custom-group">
+          <legend>${g.title}</legend>
+          ${g.items.map((it) => `<label class="check"><input type="checkbox" value="${it.key}" /> ${esc(it.label)}</label>`).join('')}
+        </fieldset>`,
+      )
+      .join('');
+
+    function apply() {
+      document.querySelectorAll('[data-dash-block]').forEach((el) => {
+        el.hidden = hidden.has(el.dataset.dashBlock);
+      });
+      box.querySelectorAll('input[type="checkbox"]').forEach((input) => {
+        input.checked = !hidden.has(input.value);
+      });
+      // os 4 indicadores se reorganizam; contêineres vazios somem
+      const kpiBox = $('[data-kpis]');
+      const visibleKpis = kpis.filter((k) => !hidden.has(k.key)).length;
+      kpiBox.hidden = visibleKpis === 0;
+      kpiBox.style.setProperty('--kpi-cols', Math.max(1, visibleKpis));
+      const grid = $('.dash-grid');
+      const visiblePanels = [...grid.children].filter((el) => !el.hidden).length;
+      grid.hidden = visiblePanels === 0;
+      grid.classList.toggle('is-single', visiblePanels === 1);
+      $('[data-dash-empty]').hidden = hidden.size < groups.reduce((n, g) => n + g.items.length, 0);
+      btn.textContent = hidden.size ? `Personalizar visão (${hidden.size} oculto${hidden.size > 1 ? 's' : ''})` : 'Personalizar visão';
+    }
+
+    box.addEventListener('change', (e) => {
+      const input = e.target.closest('input[type="checkbox"]');
+      if (!input) return;
+      if (input.checked) hidden.delete(input.value);
+      else hidden.add(input.value);
+      save();
+      apply();
+    });
+    $('[data-dash-show-all]', box).addEventListener('click', () => {
+      hidden.clear();
+      save();
+      apply();
+    });
+
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+    };
+    btn.addEventListener('click', () => setOpen(menu.hidden));
+    document.addEventListener('click', (e) => !box.contains(e.target) && setOpen(false));
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+
+    apply();
+  }
 })(window.Carbox);
