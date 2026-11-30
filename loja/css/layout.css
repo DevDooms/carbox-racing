@@ -155,119 +155,6 @@
 [data-logged-user='true'] {
   display: none;
 }
-.nav {
-  border-top: 1px solid var(--line);
-}
-.nav-row {
-  display: flex;
-  align-items: stretch;
-  height: 46px;
-  gap: 0;
-}
-/* só as marcas rolam de lado; o "Mais categorias" fica fora para o menu não ser cortado */
-.nav-scroll {
-  display: flex;
-  align-items: stretch;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.nav-scroll::-webkit-scrollbar {
-  display: none;
-}
-.nav-more {
-  position: relative;
-  display: flex;
-  flex-shrink: 0;
-}
-.nav-more > button {
-  gap: 6px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-.nav-more .caret {
-  font-size: 11px;
-  transition: transform 0.2s var(--ease);
-}
-.nav-more > button[aria-expanded='true'] {
-  color: var(--bone);
-}
-.nav-more > button[aria-expanded='true'] .caret {
-  transform: rotate(180deg);
-}
-.nav-menu {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 60;
-  min-width: 240px;
-  padding: 8px 0;
-  list-style: none;
-  background: var(--ink-2);
-  border: 1px solid var(--line-2);
-  border-top: 2px solid var(--red);
-  box-shadow: 0 18px 40px #000a;
-}
-.nav-menu a {
-  display: block;
-  padding: 10px 18px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--bone-2);
-}
-.nav-menu a:hover,
-.nav-menu a:focus-visible {
-  background: var(--ink-3);
-  color: var(--bone);
-  box-shadow: inset 3px 0 0 var(--red);
-}
-.nav-link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--bone-2);
-  white-space: nowrap;
-  transition: color 0.15s;
-}
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 0;
-  height: 2px;
-  background: var(--red);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s var(--ease);
-}
-.nav-link:hover {
-  color: var(--bone);
-}
-.nav-link:hover::after {
-  transform: scaleX(1);
-}
-.nav-link.hot {
-  color: var(--red-hi);
-}
-.nav-sep {
-  width: 1px;
-  margin: 12px 8px;
-  background: var(--line);
-  flex-shrink: 0;
-}
-
 /* ---------- Rodapé ---------- */
 .footer {
   margin-top: clamp(56px, 8vw, 110px);
@@ -487,7 +374,6 @@
 }
 @media (max-width: 640px) {
   .hbtn .lbl,
-  .nav-more-lbl,
   .account-sub {
     display: none;
   }

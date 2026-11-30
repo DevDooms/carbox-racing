@@ -25,6 +25,7 @@
     <script src="../compartilhado/js/templates.js" defer></script>
     <script src="../compartilhado/js/ui.js" defer></script>
     <!-- página -->
+    <script src="js/admin-data.js" defer></script>
     <script src="js/layout.js" defer></script>
     <script src="js/tables.js" defer></script>
     <script src="js/dashboard-page.js" defer></script>
@@ -46,6 +47,25 @@
         </div>
 
         <div class="kpis" data-kpis></div>
+
+        <div class="dash-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Atenção na produção</h2>
+              <a class="link-more" href="producao.html">Abrir produção →</a>
+            </div>
+            <div data-alerts></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Faturamento · 14 dias</h2>
+              <a class="link-more" href="relatorios.html">Relatórios →</a>
+            </div>
+            <div class="panel-body">
+              <div class="cols cols-sm" data-chart role="img" aria-label="Faturamento dos últimos 14 dias"></div>
+            </div>
+          </section>
+        </div>
 
         <section class="panel">
           <div class="panel-head">

@@ -3,7 +3,7 @@
 (function (Carbox) {
   'use strict';
   const { $, esc } = Carbox.utils;
-  const { getProductById, getBrandsWithModels } = Carbox.catalog;
+  const { getProductById, getBrandsWithModels, getCategories } = Carbox.catalog;
 
   const form = $('[data-product-form]');
   const f = form.elements;
@@ -23,6 +23,24 @@
       )
       .join(''),
   );
+
+  // ---------- categorias extras e motos compatíveis ----------
+  $('[data-categories]').innerHTML = getCategories()
+    .map(
+      (c) =>
+        `<label class="check"><input type="checkbox" name="categories" value="${c.slug}" ${product && (product.categories.includes(c.slug) || (c.tipo && product.type === c.tipo)) ? 'checked' : ''} /> ${esc(c.name)}</label>`,
+    )
+    .join('');
+  f.compatible.innerHTML = f.modelId.innerHTML.replace(/<option value="">.*?<\/option>/, '');
+
+  // ---------- prévia do Google ----------
+  const seoPreview = () => {
+    $('[data-seo-preview]').innerHTML = `
+      <span class="seo-url">carboxracing.com.br › ${esc(f.slug.value || 'nome-do-produto')}</span>
+      <b>${esc(f.seoTitle.value || f.name.value || 'Título do produto')}</b>
+      <p>${esc(f.seoDescription.value || 'Descrição que aparece abaixo do título na busca do Google.')}</p>`;
+  };
+  [f.seoTitle, f.seoDescription, f.slug, f.name].forEach((el) => el.addEventListener('input', seoPreview));
 
   // ---------- preenche em modo edição ----------
   if (product) {
@@ -48,7 +66,13 @@
     f.tags.value = product.tags.join(', ');
     f.featured.checked = product.featured;
     f.active.checked = product.active;
+    f.slug.value = product.slug;
+    f.seoTitle.value = `${product.name} ${Carbox.catalog.motoLabel(product)} | Carbox Racing`.trim();
+    // Primeira frase completa que caiba nos 160 caracteres do Google.
+    const firstLine = product.description.split('\n')[0];
+    f.seoDescription.value = firstLine.length <= 160 ? firstLine : `${firstLine.slice(0, 157).replace(/\s+\S*$/, '')}…`;
   }
+  seoPreview();
 
   // ---------- fotos: remover, escolher capa, enviar arquivo ou colar URL ----------
   let images = product ? [...product.images] : [];

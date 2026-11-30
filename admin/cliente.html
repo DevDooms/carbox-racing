@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cliente · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/painel.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../compartilhado/js/utils.js" defer></script>
+    <script src="../compartilhado/js/site.js" defer></script>
+    <script src="../compartilhado/js/data.js" defer></script>
+    <script src="../compartilhado/js/catalog.js" defer></script>
+    <script src="../compartilhado/js/orders.js" defer></script>
+    <script src="../compartilhado/js/cart.js" defer></script>
+    <script src="../compartilhado/js/shipping.js" defer></script>
+    <script src="../compartilhado/js/icons.js" defer></script>
+    <script src="../compartilhado/js/templates.js" defer></script>
+    <script src="../compartilhado/js/ui.js" defer></script>
+    <!-- página -->
+    <script src="js/admin-data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/tables.js" defer></script>
+    <script src="js/customer-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <a class="link-more" href="clientes.html">← Clientes</a>
+            <h1 data-name></h1>
+            <p data-since></p>
+          </div>
+          <div class="adm-actions">
+            <a class="btn btn-wa btn-sm" target="_blank" rel="noreferrer" data-whatsapp>WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="kpis kpis-3" data-kpis></div>
+
+        <div class="adm-grid">
+          <section class="panel">
+            <div class="panel-head"><h2>Pedidos</h2></div>
+            <div data-orders></div>
+          </section>
+          <div class="adm-aside">
+            <section class="panel">
+              <div class="panel-head"><h2>Dados</h2></div>
+              <div class="panel-body"><dl class="dl" data-info></dl></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Motos do cliente</h2></div>
+              <div class="panel-body">
+                <div class="tag-list" data-motos></div>
+                <p class="cell-sub">Tiradas dos pedidos. Servem para avisar quando sair peça nova para a moto dele.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

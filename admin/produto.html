@@ -25,6 +25,7 @@
     <script src="../compartilhado/js/templates.js" defer></script>
     <script src="../compartilhado/js/ui.js" defer></script>
     <!-- página -->
+    <script src="js/admin-data.js" defer></script>
     <script src="js/layout.js" defer></script>
     <script src="js/product-page.js" defer></script>
   </head>
@@ -110,6 +111,39 @@ Titânio natural</textarea>
                 </label>
               </div>
             </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Categorias e compatibilidade</h2>
+                <span class="mono muted">Onde o produto aparece na loja</span>
+              </div>
+              <div class="panel-body">
+                <div class="field">
+                  <span>Categorias extras</span>
+                  <div class="check-grid" data-categories></div>
+                </div>
+                <label class="field">
+                  <span>Também serve nas motos (segure Ctrl para escolher várias)</span>
+                  <select class="select select-multi" name="compatible" multiple size="6" data-compatible></select>
+                </label>
+                <p class="cell-sub">O produto aparece no seletor “Encontre sua moto” de todas as motos marcadas, não só da principal.</p>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Google (SEO)</h2>
+                <span class="mono muted">Como aparece na busca</span>
+              </div>
+              <div class="panel-body">
+                <label class="field"><span>Título na busca</span><input class="input" name="seoTitle" maxlength="70" /></label>
+                <label class="field"
+                  ><span>Descrição na busca</span><textarea class="textarea" name="seoDescription" rows="2" maxlength="160"></textarea>
+                </label>
+                <label class="field"><span>Endereço (URL)</span><input class="input mono" name="slug" /></label>
+                <div class="seo-preview" data-seo-preview></div>
+              </div>
+            </section>
           </div>
 
           <div class="adm-aside">
@@ -133,6 +167,11 @@ Titânio natural</textarea>
                 <label class="field"
                   ><span>Peso para frete (gramas)</span><input class="input" name="weightGrams" inputmode="numeric" value="4000"
                 /></label>
+                <div class="row-3">
+                  <label class="field"><span>Altura (cm)</span><input class="input" name="height" inputmode="numeric" value="20" /></label>
+                  <label class="field"><span>Largura (cm)</span><input class="input" name="width" inputmode="numeric" value="30" /></label>
+                  <label class="field"><span>Compr. (cm)</span><input class="input" name="length" inputmode="numeric" value="80" /></label>
+                </div>
                 <label class="field"
                   ><span>Etiquetas (separadas por vírgula)</span><input class="input" name="tags" placeholder="Lançamento, Mais vendido"
                 /></label>

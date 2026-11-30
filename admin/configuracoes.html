@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configurações · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/painel.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../compartilhado/js/utils.js" defer></script>
+    <script src="../compartilhado/js/site.js" defer></script>
+    <script src="../compartilhado/js/data.js" defer></script>
+    <script src="../compartilhado/js/catalog.js" defer></script>
+    <script src="../compartilhado/js/orders.js" defer></script>
+    <script src="../compartilhado/js/cart.js" defer></script>
+    <script src="../compartilhado/js/shipping.js" defer></script>
+    <script src="../compartilhado/js/icons.js" defer></script>
+    <script src="../compartilhado/js/templates.js" defer></script>
+    <script src="../compartilhado/js/ui.js" defer></script>
+    <!-- página -->
+    <script src="js/admin-data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/tables.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <span class="kicker"><b>09</b> Loja</span>
+            <h1>Configurações</h1>
+            <p>O que é da loja fica aqui. Pagamento, frete e checkout continuam configurados na Tray.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <section class="panel">
+            <div class="panel-head"><h2>Dados da loja</h2></div>
+            <form class="panel-body" data-demo-form>
+              <label class="field"><span>Nome</span><input class="input" value="Carbox Racing" /></label>
+              <div class="row-2">
+                <label class="field"><span>WhatsApp</span><input class="input" value="(11) 94700-5123" /></label>
+                <label class="field"><span>E-mail de contato</span><input class="input" value="atendimento@carboxracing.com.br" /></label>
+              </div>
+              <label class="field"><span>Horário de atendimento</span><input class="input" value="Seg a qui 8h–18h · Sex 8h–17h" /></label>
+              <button class="btn btn-red no-arrow">Salvar</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Produção e prazos</h2></div>
+            <form class="panel-body" data-demo-form>
+              <div class="row-2">
+                <label class="field"
+                  ><span>Prazo padrão de fabricação (dias úteis)</span><input class="input" inputmode="numeric" value="15"
+                /></label>
+                <label class="field"
+                  ><span>Alertar quando faltarem (dias)</span><input class="input" inputmode="numeric" value="3"
+                /></label>
+              </div>
+              <label class="check"><input type="checkbox" checked /> Somar o prazo de fabricação ao prazo do frete na loja</label>
+              <label class="check"><input type="checkbox" checked /> Avisar o cliente por e-mail quando a produção começar</label>
+              <button class="btn btn-red no-arrow">Salvar</button>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Integração com a Tray</h2>
+              <span class="pill off">A conectar</span>
+            </div>
+            <div class="panel-body">
+              <ol class="steps-list">
+                <li>Cadastrar o aplicativo do painel na Tray (chave e segredo de parceiro).</li>
+                <li>Autorizar o aplicativo na loja Carbox Racing.</li>
+                <li>Sincronizar produtos, categorias, pedidos e clientes.</li>
+                <li>Receber avisos da Tray (novo pedido, pagamento confirmado) para atualizar a produção na hora.</li>
+              </ol>
+              <dl class="dl">
+                <dt>Loja</dt>
+                <dd class="mono">carboxracing.com.br</dd>
+                <dt>Última sincronização</dt>
+                <dd class="muted">—</dd>
+              </dl>
+              <button type="button" class="btn no-arrow" disabled>Conectar com a Tray</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><h2>Pagamentos e frete</h2></div>
+            <div class="panel-body">
+              <dl class="dl">
+                <dt>PIX</dt>
+                <dd>5% de desconto</dd>
+                <dt>Cartão</dt>
+                <dd>Até 6x sem juros</dd>
+                <dt>Frete</dt>
+                <dd>Transportadoras e CEP de origem (06900-155) configurados na Tray</dd>
+              </dl>
+              <p class="cell-sub">
+                Só leitura: mudar estas regras é no painel da Tray, porque é ela que processa o pagamento e calcula o frete.
+              </p>
+            </div>
+          </section>
+
+          <section class="panel span-all">
+            <div class="panel-head">
+              <h2>Usuários e permissões <span class="mono muted">(exemplo)</span></h2>
+              <form data-demo-form><button class="btn btn-sm no-arrow">+ Convidar usuário</button></form>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Nome</th>
+                    <th>Função</th>
+                    <th>Acesso</th>
+                    <th aria-label="Ações"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <b>Administrador</b>
+                      <div class="cell-sub">dono@example.com</div>
+                    </td>
+                    <td>Dono</td>
+                    <td>Tudo</td>
+                    <td class="num muted">—</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <b>Fábrica</b>
+                      <div class="cell-sub">fabrica@example.com</div>
+                    </td>
+                    <td>Produção</td>
+                    <td>Só Produção e Pedidos (sem valores)</td>
+                    <td class="num">
+                      <form data-demo-form><button class="link-btn">Editar</button></form>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <b>Atendimento</b>
+                      <div class="cell-sub">vendas@example.com</div>
+                    </td>
+                    <td>Vendas</td>
+                    <td>Pedidos, Clientes e Cupons</td>
+                    <td class="num">
+                      <form data-demo-form><button class="link-btn">Editar</button></form>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

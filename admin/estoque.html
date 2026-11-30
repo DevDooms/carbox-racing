@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preços e estoque · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/painel.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../compartilhado/js/utils.js" defer></script>
+    <script src="../compartilhado/js/site.js" defer></script>
+    <script src="../compartilhado/js/data.js" defer></script>
+    <script src="../compartilhado/js/catalog.js" defer></script>
+    <script src="../compartilhado/js/orders.js" defer></script>
+    <script src="../compartilhado/js/cart.js" defer></script>
+    <script src="../compartilhado/js/shipping.js" defer></script>
+    <script src="../compartilhado/js/icons.js" defer></script>
+    <script src="../compartilhado/js/templates.js" defer></script>
+    <script src="../compartilhado/js/ui.js" defer></script>
+    <!-- página -->
+    <script src="js/admin-data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/tables.js" defer></script>
+    <script src="js/stock-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <span class="kicker"><b>04</b> Catálogo</span>
+            <h1>Preços e estoque</h1>
+            <p>Edite vários produtos de uma vez. Estoque vazio = sob encomenda (usa o prazo de fabricação).</p>
+          </div>
+          <form class="adm-search" data-filters>
+            <select class="select" name="tipo" aria-label="Tipo">
+              <option value="">Todos os tipos</option>
+              <option value="full">Full</option>
+              <option value="link">Link + Ponteira</option>
+              <option value="acessorio">Acessório</option>
+            </select>
+            <input class="input" name="q" placeholder="Nome, moto ou código" aria-label="Buscar produtos" />
+            <button class="btn btn-sm">Filtrar</button>
+          </form>
+        </div>
+
+        <form class="panel" data-demo-form data-stock-form>
+          <div class="table-wrap">
+            <table class="table table-edit">
+              <thead>
+                <tr>
+                  <th aria-label="Foto"></th>
+                  <th>Produto</th>
+                  <th>Preço (R$)</th>
+                  <th>Preço “de” (R$)</th>
+                  <th>Estoque</th>
+                  <th>Fabricação (dias)</th>
+                  <th>Loja</th>
+                </tr>
+              </thead>
+              <tbody data-rows></tbody>
+            </table>
+          </div>
+          <div class="panel-foot">
+            <span class="mono muted" data-changed></span>
+            <button class="btn btn-red no-arrow">Salvar alterações</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Categorias · Painel Carbox</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Saira+Extra+Condensed:wght@600;700;800;900&display=swap"
+    />
+    <link rel="stylesheet" href="css/painel.css" />
+    <!-- núcleo compartilhado (a ordem importa) -->
+    <script src="../compartilhado/js/utils.js" defer></script>
+    <script src="../compartilhado/js/site.js" defer></script>
+    <script src="../compartilhado/js/data.js" defer></script>
+    <script src="../compartilhado/js/catalog.js" defer></script>
+    <script src="../compartilhado/js/orders.js" defer></script>
+    <script src="../compartilhado/js/cart.js" defer></script>
+    <script src="../compartilhado/js/shipping.js" defer></script>
+    <script src="../compartilhado/js/icons.js" defer></script>
+    <script src="../compartilhado/js/templates.js" defer></script>
+    <script src="../compartilhado/js/ui.js" defer></script>
+    <!-- página -->
+    <script src="js/admin-data.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/tables.js" defer></script>
+    <script src="js/categories-page.js" defer></script>
+  </head>
+  <body>
+    <div class="adm">
+      <aside class="adm-side" id="admin-sidebar"></aside>
+      <main class="adm-main">
+        <div class="adm-head">
+          <div>
+            <span class="kicker"><b>05</b> Catálogo</span>
+            <h1>Categorias</h1>
+            <p>As marcas viram categorias na Tray; as extras aparecem no rodapé e nos filtros do catálogo.</p>
+          </div>
+        </div>
+
+        <div class="adm-grid">
+          <section class="panel">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Categoria</th>
+                    <th>Produtos</th>
+                    <th aria-label="Loja"></th>
+                    <th aria-label="Ações"></th>
+                  </tr>
+                </thead>
+                <tbody data-rows></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel adm-sticky">
+            <div class="panel-head"><h2>Nova categoria</h2></div>
+            <form class="panel-body" data-demo-form>
+              <label class="field"><span>Nome</span><input class="input" name="name" required placeholder="Ponteiras avulsas" /></label>
+              <label class="field">
+                <span>Dentro de</span>
+                <select class="select" name="parent">
+                  <option value="">— Categoria principal —</option>
+                  <option>Acessórios</option>
+                  <option>Outros produtos</option>
+                </select>
+              </label>
+              <label class="field"
+                ><span>Descrição (aparece no topo da categoria)</span><textarea class="textarea" name="description" rows="3"></textarea>
+              </label>
+              <label class="check"><input type="checkbox" name="footer" checked /> Mostrar no rodapé</label>
+              <button class="btn btn-red no-arrow">Criar categoria</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
