@@ -299,8 +299,8 @@
 .hero-visual .heat-bar {
   position: absolute;
   left: 6%;
+  right: 6%;
   bottom: 6%;
-  width: 46%;
   height: 4px;
   background: var(--heat);
 }
@@ -558,18 +558,27 @@
   transition: opacity 0.6s;
 }
 .sv-frame video.is-active {
-  opacity: 0.62;
+  opacity: 1;
 }
+/* sombra só atrás do texto (esquerda) e uma faixa curta embaixo para emendar com a próxima seção */
 .sv-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--ink) 0%, #09090acc 32%, transparent 70%), linear-gradient(0deg, var(--ink), transparent 30%);
+  background:
+    linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%),
+    linear-gradient(0deg, var(--ink), transparent 14%);
 }
 .sv-content {
   position: relative;
   z-index: 1;
   width: 100%;
+  /* com menos sombra no vídeo, o texto precisa de um contorno suave para continuar legível */
+  text-shadow: 0 1px 14px #000c;
+}
+.sv-content .mono,
+.sv-content .kicker {
+  color: var(--bone-2);
 }
 .sv-steps {
   position: relative;
@@ -614,11 +623,12 @@
   background: var(--line);
   overflow: hidden;
 }
+/* o degradê fica com a largura toda e vai sendo revelado (clip-path), em vez de esticar */
 .sv-rpm .bar i {
   display: block;
   height: 100%;
-  width: 0;
   background: var(--heat);
+  clip-path: inset(0 100% 0 0);
 }
 
 /* ---------- sobre ---------- */

@@ -17,8 +17,6 @@
   ];
 
   function header() {
-    const brands = Carbox.catalog.getBrandsWithModels();
-    const categories = Carbox.catalog.getCategories();
     const tickerItems = TICKER.map((t) => `<em>${t}</em>`).join('');
     return `
       <div class="ticker" aria-label="Vantagens da loja">
@@ -56,24 +54,6 @@
             </button>
           </div>
         </div>
-        <nav class="nav" aria-label="Marcas e categorias">
-          <div class="container nav-row">
-            <div class="nav-scroll">
-              <a class="nav-link hot" href="catalogo.html?ordem=novos">Lançamentos</a>
-              <span class="nav-sep"></span>
-              ${brands.map((b) => `<a class="nav-link" href="catalogo.html?marca=${b.slug}">${esc(b.name)}</a>`).join('')}
-            </div>
-            <span class="nav-sep"></span>
-            <div class="nav-more" data-nav-more>
-              <button type="button" class="nav-link" aria-expanded="false" aria-controls="nav-more-menu">
-                Mais<span class="nav-more-lbl"> categorias</span> <span class="caret" aria-hidden="true">▾</span>
-              </button>
-              <ul class="nav-menu" id="nav-more-menu" hidden>
-                ${categories.map((c) => `<li><a href="${c.href}">${esc(c.name)}</a></li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        </nav>
       </header>`;
   }
 
@@ -151,27 +131,6 @@
     });
   }
 
-  /** Menu "Mais categorias": abre no clique, fecha com Esc ou clicando fora. */
-  function initNavMore() {
-    const box = document.querySelector('[data-nav-more]');
-    if (!box) return;
-    const btn = box.querySelector('button');
-    const menu = box.querySelector('.nav-menu');
-    const setOpen = (open) => {
-      btn.setAttribute('aria-expanded', String(open));
-      menu.hidden = !open;
-    };
-    btn.addEventListener('click', () => setOpen(menu.hidden));
-    document.addEventListener('click', (e) => !box.contains(e.target) && setOpen(false));
-    box.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-    box.addEventListener('focusout', (e) => !box.contains(e.relatedTarget) && setOpen(false));
-  }
-
   /** Links fixos no HTML que apontam para páginas da Tray: <a data-tray="account">. */
   function hydrateTrayLinks() {
     document.querySelectorAll('a[data-tray]').forEach((a) => {
@@ -184,7 +143,6 @@
     const f = document.getElementById('site-footer');
     if (h) h.innerHTML = header();
     if (f) f.innerHTML = footer();
-    initNavMore();
     hydrateTrayLinks();
     Carbox.cart.subscribe(updateCartCount);
     hydrateIcons();

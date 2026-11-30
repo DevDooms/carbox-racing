@@ -49,7 +49,7 @@
       videos.forEach((v, i) => v.classList.toggle('is-active', i === seg));
       steps.forEach((s, i) => s.classList.toggle('is-active', i === seg));
     }
-    if (bar) bar.style.width = `${local * 100}%`;
+    if (bar) bar.style.clipPath = `inset(0 ${(1 - local) * 100}% 0 0)`;
 
     const video = videos[seg];
     if (video.duration) {
