@@ -1,4 +1,4 @@
-// Barra lateral e aviso do painel, montados em #admin-sidebar em todas as páginas do admin.
+// Barra lateral do painel, montada em #admin-sidebar em todas as páginas do admin.
 (function (Carbox) {
   'use strict';
   const { SITE } = Carbox.site;
@@ -69,8 +69,6 @@
       </div>`;
   }
 
-  const NOTICE = 'Protótipo de design · dados de exemplo. Pedidos, produtos e clientes virão da API da Tray.';
-
   const side = document.getElementById('admin-sidebar');
   if (side) {
     side.innerHTML = sidebar();
@@ -79,8 +77,6 @@
       location.reload();
     });
   }
-  const main = document.querySelector('.adm-main');
-  if (main) main.insertAdjacentHTML('afterbegin', `<p class="alert alert-info adm-notice">${NOTICE}</p>`);
   hydrateIcons();
   Carbox.ui.initDemoForms();
 })(window.Carbox);
