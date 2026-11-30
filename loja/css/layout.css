@@ -358,7 +358,26 @@
   display: none;
 }
 
+/* ---------- rodapé: colunas viram sanfona no celular ---------- */
+.footer-fold summary {
+  list-style: none;
+}
+.footer-fold summary::-webkit-details-marker {
+  display: none;
+}
+.footer-fold summary h4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 /* ---------- responsivo ---------- */
+@media (min-width: 641px) {
+  /* no computador as colunas ficam sempre abertas */
+  .footer-fold summary {
+    pointer-events: none;
+  }
+}
 @media (max-width: 1100px) {
   .footer-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -376,5 +395,80 @@
   .hbtn .lbl,
   .account-sub {
     display: none;
+  }
+
+  /*
+   * Carrossel de arrastar para o lado no celular, para a página não ficar comprida demais.
+   * .m-rail: o próprio elemento vira a fila. .m-rail-wrap: a .grid de produtos dentro dele.
+   * A largura de cada item vem de --rail-w (o pedaço do próximo item à mostra indica que dá para arrastar).
+   * O "html" na frente ganha das colunas que cada seção define no seu próprio CSS.
+   */
+  html .m-rail,
+  html .m-rail-wrap > .grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--rail-w, 46%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .m-rail::-webkit-scrollbar,
+  .m-rail-wrap > .grid::-webkit-scrollbar {
+    display: none;
+  }
+  .m-rail > *,
+  .m-rail-wrap > .grid > * {
+    scroll-snap-align: start;
+  }
+
+  /* rodapé mais curto */
+  .footer {
+    margin-top: 48px;
+  }
+  .footer-mega {
+    padding-top: 28px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 24px 0;
+  }
+  .footer-grid > div,
+  .footer-fold {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-grid > :last-child {
+    border-bottom: 0;
+  }
+  .footer-fold summary {
+    cursor: pointer;
+  }
+  .footer-fold summary h4 {
+    margin: 0;
+    padding: 4px 0;
+  }
+  .footer-fold summary h4::after {
+    content: '+';
+    font-size: 18px;
+    line-height: 1;
+    color: var(--bone-2);
+  }
+  .footer-fold[open] summary h4::after {
+    content: '−';
+  }
+  .footer-fold ul {
+    padding-top: 12px;
+  }
+  .footer-about {
+    font-size: 14px;
+  }
+  .footer-links {
+    gap: 8px 18px;
+  }
+  .footer-bottom {
+    gap: 14px;
   }
 }

@@ -72,16 +72,16 @@
               <p class="footer-about">Escapamentos e peças de alta performance em inox, titânio e fibra de carbono legítima. Indústria brasileira desde 1979.</p>
               <p class="footer-address">${SITE.address}</p>
             </div>
-            <div>
-              <h4>Marcas</h4>
+            <details class="footer-fold" open>
+              <summary><h4>Marcas</h4></summary>
               <ul>${brands.map((b) => `<li><a href="catalogo.html?marca=${b.slug}">${esc(b.name)}</a></li>`).join('')}</ul>
-            </div>
-            <div>
-              <h4>Mais categorias</h4>
+            </details>
+            <details class="footer-fold" open>
+              <summary><h4>Mais categorias</h4></summary>
               <ul>${categories.map((c) => `<li><a href="${c.href}">${esc(c.name)}</a></li>`).join('')}</ul>
-            </div>
-            <div>
-              <h4>Ajuda</h4>
+            </details>
+            <details class="footer-fold" open>
+              <summary><h4>Ajuda</h4></summary>
               <ul>
                 <li><a href="${TRAY.account}">Meus pedidos e rastreio</a></li>
                 <li><a href="${TRAY.account}">Minha conta</a></li>
@@ -89,7 +89,7 @@
                 <li><a href="${whatsappLink()}" ${ext}>Falar com um técnico</a></li>
                 <li><a href="${TRAY.contact}">Fale conosco</a></li>
               </ul>
-            </div>
+            </details>
             <div>
               <h4>Contato</h4>
               <a class="footer-wa" href="${whatsappLink()}" ${ext}>
@@ -131,6 +131,14 @@
     });
   }
 
+  /** Rodapé: no celular as colunas de links começam fechadas (sanfona); no computador, abertas. */
+  function initFooterFolds() {
+    const mobile = window.matchMedia('(max-width: 640px)');
+    const sync = () => document.querySelectorAll('.footer-fold').forEach((d) => (d.open = !mobile.matches));
+    sync();
+    mobile.addEventListener('change', sync);
+  }
+
   /** Links fixos no HTML que apontam para páginas da Tray: <a data-tray="account">. */
   function hydrateTrayLinks() {
     document.querySelectorAll('a[data-tray]').forEach((a) => {
@@ -143,6 +151,7 @@
     const f = document.getElementById('site-footer');
     if (h) h.innerHTML = header();
     if (f) f.innerHTML = footer();
+    initFooterFolds();
     hydrateTrayLinks();
     Carbox.cart.subscribe(updateCartCount);
     hydrateIcons();

@@ -592,9 +592,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%),
-    linear-gradient(0deg, var(--ink), transparent 14%),
-    #09090a59;
+    linear-gradient(90deg, #09090ab3 0%, #09090a66 30%, transparent 55%), linear-gradient(0deg, var(--ink), transparent 14%), #09090a59;
 }
 .sv-content {
   position: relative;
@@ -856,5 +854,107 @@
   }
   .flash-arrow.next {
     transform: none;
+  }
+
+  /* ----- página mais curta no celular ----- */
+  .hero {
+    padding: 24px 0 40px;
+  }
+  .hero-brand {
+    gap: 12px;
+    margin: 18px 0 18px;
+  }
+  .hero .lead {
+    font-size: 15.5px;
+  }
+
+  /* selos (envio, compra segura…): uma fila de arrastar */
+  .proof-grid {
+    --rail-w: 78%;
+    padding: 0;
+  }
+  .proof-item b {
+    font-size: 17px;
+  }
+  .proof-item,
+  .proof-item:nth-child(-n + 2) {
+    padding: 16px;
+    border-bottom: 0;
+  }
+  .proof-item:nth-child(2) {
+    border-right: 1px solid var(--line);
+  }
+
+  /* marcas: uma fila de arrastar */
+  .brands {
+    --rail-w: 38%;
+  }
+  .brand-tile {
+    padding: 14px;
+    gap: 10px;
+  }
+  .brand-tile b {
+    font-size: 17px;
+  }
+  .brand-tile .meta {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+
+  /* produtos em destaque: fila de arrastar (cards em .m-rail-wrap > .grid) */
+
+  /* full × link × acessórios: fila de arrastar */
+  .types {
+    --rail-w: 84%;
+    gap: 12px;
+  }
+  .type-card {
+    min-height: 320px;
+    padding: 22px;
+  }
+  .type-card .num {
+    font-size: 48px;
+  }
+
+  /* vídeo no scroll: menos rolagem para passar pelos dois vídeos */
+  .scroll-video {
+    height: 260vh;
+  }
+  .sv-steps {
+    min-height: 300px;
+  }
+  .sv-step h2 {
+    font-size: 56px;
+    margin: 14px 0;
+  }
+  .sv-step p {
+    font-size: 15.5px;
+    margin-bottom: 20px;
+  }
+
+  /* sobre e materiais */
+  .about {
+    gap: 28px;
+  }
+  .about h2 {
+    font-size: 44px;
+    margin: 12px 0 16px;
+  }
+  .about p {
+    font-size: 15.5px;
+  }
+  .stats {
+    margin-top: 24px;
+  }
+  .materials {
+    gap: 8px;
+  }
+  .mat {
+    aspect-ratio: 1.6;
+    padding: 14px;
+  }
+  .mat b {
+    font-size: 22px;
   }
 }

@@ -461,8 +461,9 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
+  /* as linhas finas entre os cards vêm da sombra de cada card (ver .card), não do fundo da grade:
+     assim, se a última linha não fecha, o espaço vazio fica com o fundo da página, sem mancha cinza */
+  padding: 1px;
 }
 .grid-3 {
   grid-template-columns: repeat(3, 1fr);
@@ -472,6 +473,7 @@
   display: flex;
   flex-direction: column;
   background: var(--ink);
+  box-shadow: 0 0 0 1px var(--line);
   transition: background 0.25s;
 }
 .card:hover {
@@ -631,6 +633,13 @@
 }
 
 /* ---------- responsivo ---------- */
+@media (min-width: 641px) and (max-width: 1100px) {
+  /* com 3 colunas, destaques da home e relacionados mostram só linhas completas (6 e 3 produtos) */
+  [data-featured] > .grid > :nth-child(n + 7),
+  [data-related] > .grid > :nth-child(n + 4) {
+    display: none;
+  }
+}
 @media (max-width: 1100px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);
@@ -653,12 +662,29 @@
   .card-body {
     padding: 14px;
   }
+  .card-media {
+    aspect-ratio: 4 / 3;
+  }
+  .card-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+  .price-inst {
+    display: none;
+  }
   .card-go {
     display: none;
   }
   .section-head {
     flex-direction: column;
     align-items: start;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .section {
+    padding: 44px 0;
   }
   .row-2,
   .row-3 {

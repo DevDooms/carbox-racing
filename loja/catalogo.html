@@ -43,8 +43,13 @@
       </section>
 
       <div class="container catalog">
-        <!-- Filtros: tipo e marca/modelo (links que mudam a URL) -->
-        <aside class="filters">
+        <!-- Filtros: tipo e marca/modelo (links que mudam a URL). No celular viram um painel lateral. -->
+        <div class="filters-shade" data-filters-close hidden></div>
+        <aside class="filters" id="filters" aria-label="Filtros">
+          <div class="filters-head">
+            <b>Filtros</b>
+            <button type="button" class="cart-close" data-filters-close aria-label="Fechar filtros">✕</button>
+          </div>
           <div class="filter-group">
             <h4>Tipo</h4>
             <ul class="filter-list" data-type-filters></ul>
@@ -61,6 +66,15 @@
 
         <div>
           <div class="toolbar">
+            <button
+              type="button"
+              class="btn btn-sm no-arrow filters-toggle"
+              data-filters-toggle
+              aria-expanded="false"
+              aria-controls="filters"
+            >
+              Filtrar <span class="mono" data-filters-active></span>
+            </button>
             <div class="chips" data-chips></div>
             <select class="select select-compact" aria-label="Ordenar produtos" data-sort>
               <option value="">Destaques</option>

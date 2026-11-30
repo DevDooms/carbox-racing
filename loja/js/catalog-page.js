@@ -64,6 +64,23 @@
   ].filter(Boolean);
   $('[data-chips]').innerHTML = chips.map((c) => `<a class="chip" href="${href(c.patch)}">${esc(c.label)} ✕</a>`).join('');
 
+  // ---------- botão "Filtrar" (só aparece no celular) ----------
+  const toggle = $('[data-filters-toggle]');
+  const panel = $('#filters');
+  $('[data-filters-active]', toggle).textContent = chips.length ? `(${chips.length})` : '';
+  const shade = $('.filters-shade');
+  const setFilters = (open) => {
+    panel.classList.toggle('is-open', open);
+    shade.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('cart-open', open); // trava a rolagem da página
+    if (open) $('[data-filters-close]', panel).focus();
+    else toggle.focus();
+  };
+  toggle.addEventListener('click', () => setFilters(true));
+  document.querySelectorAll('[data-filters-close]').forEach((el) => el.addEventListener('click', () => setFilters(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && panel.classList.contains('is-open') && setFilters(false));
+
   // ---------- ordenação ----------
   const sort = $('[data-sort]');
   sort.value = filters.ordem || '';
@@ -74,7 +91,7 @@
   const results = $('[data-results]');
   if (products.length) {
     // o catálogo tem mais de mil produtos: mostra de 24 em 24, com botão para carregar mais
-    const PAGE = 24;
+    const PAGE = window.matchMedia('(max-width: 640px)').matches ? 12 : 24; // menos de uma vez no celular
     let shown = 0;
     results.innerHTML = `${productGrid([], 3)}<div class="load-more" hidden><button type="button" class="btn btn-ghost" data-more></button><span class="mono muted" data-more-count></span></div>`;
     const grid = results.firstElementChild;
