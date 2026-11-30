@@ -4,7 +4,7 @@ import globals from 'globals';
 export default [
   js.configs.recommended,
   {
-    files: ['assets/js/**/*.js'],
+    files: ['loja/js/**/*.js', 'admin/js/**/*.js', 'compartilhado/js/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script', // scripts clássicos (abrem até com duplo clique, sem servidor)
