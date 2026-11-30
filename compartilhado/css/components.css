@@ -130,6 +130,137 @@
 .select:disabled {
   opacity: 0.45;
 }
+/* se o JS não rodar, a lista nativa pelo menos fica escura e legível */
+.select {
+  color-scheme: dark;
+}
+.select option {
+  background: var(--ink-2);
+  color: var(--bone);
+}
+
+/* ---------- seletor personalizado (ui.js troca a lista nativa por esta) ---------- */
+/* o <select> escondido e o botão ocupam a mesma célula: assim o botão fica com a largura
+   do select (a da opção mais longa), igual ao nativo */
+.cselect {
+  display: grid;
+  min-width: 0;
+}
+.cselect > .cselect-native,
+.cselect > .cselect-btn {
+  grid-area: 1 / 1;
+}
+.cselect-native {
+  opacity: 0;
+  pointer-events: none;
+}
+.cselect-btn {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+}
+.cselect-btn:disabled {
+  cursor: not-allowed;
+}
+.cselect-btn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cselect-btn.is-placeholder {
+  color: var(--muted);
+}
+.cselect-btn[aria-expanded='true'] {
+  border-color: var(--red-hi);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 7l5-5 5 5' fill='none' stroke='%23ec1c35' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+/* a lista fica solta no <body> (position: fixed), para nenhuma seção com overflow cortar */
+.cselect-list {
+  position: fixed;
+  z-index: 200;
+  max-height: min(340px, 60vh);
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--ink-2);
+  border: 1px solid var(--line-2);
+  border-top: 2px solid var(--red);
+  box-shadow: 0 24px 48px #000b;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+  animation: cselect-in 0.16s var(--ease);
+}
+.cselect-list.is-up {
+  border-top: 1px solid var(--line-2);
+  border-bottom: 2px solid var(--red);
+}
+@keyframes cselect-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.cselect-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 16px;
+  font-size: 14.5px;
+  color: var(--bone-2);
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* barrinha vermelha à esquerda na opção em foco, como os rótulos do site */
+.cselect-option::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: var(--red-hi);
+  transform: scaleY(0);
+  transition: transform 0.15s var(--ease);
+}
+.cselect-option.is-active {
+  background: var(--ink-4);
+  color: var(--bone);
+}
+.cselect-option.is-active::before {
+  transform: none;
+}
+.cselect-option[aria-selected='true'] {
+  color: var(--bone);
+  font-weight: 600;
+}
+.cselect-option[aria-selected='true']::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border: solid var(--red-hi);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) translateY(-2px);
+}
+.cselect-group {
+  padding: 14px 12px 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-hi);
+}
+.cselect-group:not(:first-child) {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.cselect-option[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: default;
+}
 .check {
   display: flex;
   align-items: center;

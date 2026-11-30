@@ -11,6 +11,22 @@
   align-self: start;
   display: grid;
   gap: 28px;
+  /* rolagem própria: dá para chegar no fim dos filtros sem rolar a página inteira */
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.filters::-webkit-scrollbar {
+  width: 6px;
+}
+.filters::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+}
+.filters::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
 }
 .filter-group h4 {
   font-family: var(--font-mono);
@@ -27,8 +43,6 @@
   display: grid;
   gap: 2px;
   list-style: none;
-  max-height: 340px;
-  overflow: auto;
 }
 .filter-list a {
   display: flex;
@@ -50,10 +64,6 @@
   color: var(--bone);
   background: var(--ink-2);
   font-weight: 600;
-}
-.filter-list .sub a {
-  padding-left: 24px;
-  font-size: 13px;
 }
 .toolbar {
   display: flex;
@@ -87,8 +97,13 @@
   height: 40px;
   font-size: 13.5px;
 }
-.filter-list .sub {
-  list-style: none;
+
+.load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
 }
 
 /* ---------- responsivo ---------- */
@@ -104,6 +119,9 @@
   .filters {
     position: static;
     grid-template-columns: 1fr 1fr;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
   }
 }
 @media (max-width: 640px) {

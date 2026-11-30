@@ -3,7 +3,7 @@
   'use strict';
   const { $, esc, params, url, pad2, TYPE_LABEL } = Carbox.utils;
   const { getBrandsWithModels, getCategories, listProducts } = Carbox.catalog;
-  const { breadcrumbs, productGrid, emptyState } = Carbox.templates;
+  const { breadcrumbs, productGrid, productCard, emptyState } = Carbox.templates;
   const { whatsappLink } = Carbox.site;
 
   const filters = params();
@@ -45,20 +45,12 @@
     ...categories.map((c) => `<li>${link(c.name, { categoria: c.slug }, filters.categoria === c.slug)}</li>`),
   ].join('');
 
+  // só as marcas (o modelo se escolhe no seletor da home ou fica no chip); o número é de produtos
   $('[data-brand-filters]').innerHTML = [
     `<li>${link('Todas as marcas', { marca: '', modelo: '' }, !filters.marca)}</li>`,
     ...brands.map((b) => {
-      const models =
-        filters.marca === b.slug
-          ? `<ul class="sub">${b.models.map((m) => `<li>${link(m.name, { modelo: m.slug }, filters.modelo === m.slug)}</li>`).join('')}</ul>`
-          : '';
-      const own = link(
-        b.name,
-        { marca: b.slug, modelo: '' },
-        filters.marca === b.slug && !filters.modelo,
-        `<span class="muted">${b.models.length}</span>`,
-      );
-      return `<li>${own}${models}</li>`;
+      const count = listProducts({ marca: b.slug }).length;
+      return `<li>${link(b.name, { marca: b.slug, modelo: '' }, filters.marca === b.slug, `<span class="muted">${count}</span>`)}</li>`;
     }),
   ].join('');
 
@@ -79,12 +71,30 @@
 
   // ---------- resultados ----------
   const moto = [brand && brand.name, model && model.name].filter(Boolean).join(' ') || (category && category.name) || 'minha moto';
-  $('[data-results]').innerHTML = products.length
-    ? productGrid(products, 3)
-    : emptyState(
-        'Ainda não temos pronto',
-        'Mas a Carbox fabrica sob medida. Fale com a equipe técnica e peça o escapamento da sua moto.',
-        `<a class="btn btn-wa" href="${whatsappLink(`Olá! Procuro escapamento para ${moto}.`)}" target="_blank" rel="noreferrer">Pedir pelo WhatsApp</a>
-         <a class="btn btn-ghost" href="catalogo.html">Ver tudo</a>`,
-      );
+  const results = $('[data-results]');
+  if (products.length) {
+    // o catálogo tem mais de mil produtos: mostra de 24 em 24, com botão para carregar mais
+    const PAGE = 24;
+    let shown = 0;
+    results.innerHTML = `${productGrid([], 3)}<div class="load-more" hidden><button type="button" class="btn btn-ghost" data-more></button><span class="mono muted" data-more-count></span></div>`;
+    const grid = results.firstElementChild;
+    const more = $('.load-more', results);
+    const showMore = () => {
+      const next = products.slice(shown, shown + PAGE);
+      grid.insertAdjacentHTML('beforeend', next.map(productCard).join(''));
+      shown += next.length;
+      more.hidden = shown >= products.length;
+      $('[data-more]', more).textContent = `Ver mais ${Math.min(PAGE, products.length - shown)} produtos`;
+      $('[data-more-count]', more).textContent = `${shown} de ${products.length}`;
+    };
+    $('[data-more]', more).addEventListener('click', showMore);
+    showMore();
+  } else {
+    results.innerHTML = emptyState(
+      'Ainda não temos pronto',
+      'Mas a Carbox fabrica sob medida. Fale com a equipe técnica e peça o escapamento da sua moto.',
+      `<a class="btn btn-wa" href="${whatsappLink(`Olá! Procuro escapamento para ${moto}.`)}" target="_blank" rel="noreferrer">Pedir pelo WhatsApp</a>
+       <a class="btn btn-ghost" href="catalogo.html">Ver tudo</a>`,
+    );
+  }
 })(window.Carbox);

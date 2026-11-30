@@ -1,9 +1,10 @@
-// Dados de EXEMPLO para o protótipo de design (nomes, preços e fotos do site atual em 28/11/2026).
-// Serão substituídos pelos dados da Tray. Pedidos e clientes abaixo são fictícios.
+// Dados de EXEMPLO para o protótipo de design. Os produtos vêm do site atual (catalogo-site.js,
+// coletado em 30/11/2026). Serão substituídos pelos dados da Tray. Pedidos e clientes abaixo são fictícios.
 // Valores em dinheiro sempre em centavos (inteiros).
 (function (Carbox) {
   'use strict';
   const { slugify } = Carbox.utils;
+  const SITE = Carbox.siteCatalog;
 
   const IMG = 'https://images.tcdn.com.br/img/img_prod/442878/';
 
@@ -65,8 +66,12 @@
     },
     'Harley-Davidson': { icon: IMG + 'categoria_img_15_20220719145337.png', models: ['V-Rod Night', 'V-Rod Muscle', 'Fat Boy 2017'] },
     KTM: { icon: IMG + 'categoria_img_263_20220719155446.png', models: ['Duke 390', 'Duke 790 / 890'] },
-    Dafra: { icon: IMG + 'categoria_img_19_20220719153952.png', models: ['Next 250'] },
+    // darkIcon: logo preto, que precisa ser invertido para aparecer no fundo escuro
+    Dafra: { icon: IMG + 'categoria_img_19_20220719153952.png', darkIcon: true, models: ['Next 250'] },
+    Kymco: { icon: null, models: [] },
   };
+  // os modelos de cada marca são os que têm produto no site atual
+  Object.entries(SITE.models).forEach(([brand, models]) => (BRAND_DATA[brand].models = models));
 
   // Categorias que não são marca (as mesmas do "Mais categorias" do site atual).
   // `tipo` faz a categoria usar o filtro de tipo do catálogo em vez de uma lista própria.
@@ -77,17 +82,19 @@
     { slug: 'outros-produtos', name: 'Outros produtos' },
     { slug: 'ponteiras-para-carros', name: 'Ponteiras para carros' },
     { slug: 'adesivo', name: 'Adesivo' },
+    { slug: 'super-descontos', name: 'Super descontos' },
   ];
 
   const BRANDS = [];
   const MODELS = [];
   Object.entries(BRAND_DATA).forEach(([name, b], i) => {
     const brandId = i + 1;
-    BRANDS.push({ id: brandId, name, slug: slugify(name), icon: b.icon, sort: i });
+    BRANDS.push({ id: brandId, name, slug: slugify(name), icon: b.icon, darkIcon: !!b.darkIcon, sort: i });
     b.models.forEach((m) => MODELS.push({ id: MODELS.length + 1, brandId, name: m, slug: slugify(m) }));
   });
 
   const modelId = (brand, model) => {
+    if (!brand) return null; // ponteiras de carro, motocross, acessórios universais…
     const b = BRANDS.find((x) => x.name === brand);
     return MODELS.find((m) => m.brandId === b.id && m.name === model).id;
   };
@@ -232,31 +239,51 @@
     },
   ];
 
-  const PRODUCTS = SEED.map((p, i) => {
+  // Os 11 acima vêm primeiro (os pedidos de exemplo usam os ids 1 a 11); depois, o resto do site atual.
+  // No site não há preço "de": esses entram pelo preço normal, sem desconto.
+  const seedSkus = new Set(SEED.map((p) => p.sku));
+  const fromSite = SITE.products
+    .filter((p) => !seedSkus.has(p.sku))
+    .map((p) => ({
+      ...p,
+      images: p.images.map((src) => (src.startsWith('http') ? src : IMG + src)),
+      fromSite: true,
+    }));
+
+  const PRODUCTS = [...SEED, ...fromSite].map((p, i) => {
     const isAcc = p.type === 'acessorio';
+    const moto = p.brand ? `${p.brand} ${p.model}` : '';
+    const forMoto = moto ? ` para ${moto}` : '';
+    const withOptions = !isAcc && !!p.brand;
+    const leadTimeDays = p.fromSite ? 20 : isAcc ? 5 : 15;
     return {
       id: i + 1,
-      slug: slugify(`${p.name} ${p.model}`),
+      slug: slugify(`${p.name} ${p.fromSite ? p.sku : p.model}`),
       sku: p.sku,
       name: p.name,
       type: p.type,
       modelId: modelId(p.brand, p.model),
       price: cents(p.price),
-      compareAt: cents(p.compareAt),
-      leadTimeDays: isAcc ? 5 : 15,
+      compareAt: p.compareAt ? cents(p.compareAt) : 0,
+      leadTimeDays,
       stock: isAcc ? 12 : null,
       weightGrams: isAcc ? 800 : p.type === 'full' ? 7000 : 4000,
-      optionLabel: isAcc ? null : 'Material da ponteira',
-      options: isAcc ? [] : MATERIALS,
+      optionLabel: withOptions ? 'Material da ponteira' : null,
+      options: withOptions ? MATERIALS : [],
       images: p.images,
-      tags: p.tags,
+      tags: p.tags || [],
       categories: p.categories || [],
       featured: !!p.featured,
-      active: true,
-      createdAt: new Date(2026, 10, 1 + i),
-      description: isAcc
-        ? `${p.name} para ${p.brand} ${p.model}, usinado em alumínio com acabamento anodizado. Produzido pela Carbox Racing em fábrica própria em Embu-Guaçu (SP).`
-        : `${p.name} para ${p.brand} ${p.model}. Coletor e link em aço inox AISI 304, abraçadeiras em inox e ponteira no material de sua escolha. Acompanha adesivo Carbox.\n\nProduzido sob encomenda em fábrica própria em Embu-Guaçu (SP): prazo de fabricação de até 15 dias úteis após a confirmação do pagamento.`,
+      active: p.active !== false,
+      // no site, id maior = produto mais novo; os 11 de cima são os lançamentos de nov/2026
+      createdAt: p.fromSite ? new Date(2015, 0, 1 + Math.round(Number(p.sku) * 0.95)) : new Date(2026, 10, 1 + i),
+      description: !p.fromSite
+        ? isAcc
+          ? `${p.name}${forMoto}, usinado em alumínio com acabamento anodizado. Produzido pela Carbox Racing em fábrica própria em Embu-Guaçu (SP).`
+          : `${p.name}${forMoto}. Coletor e link em aço inox AISI 304, abraçadeiras em inox e ponteira no material de sua escolha. Acompanha adesivo Carbox.\n\nProduzido sob encomenda em fábrica própria em Embu-Guaçu (SP): prazo de fabricação de até 15 dias úteis após a confirmação do pagamento.`
+        : isAcc
+          ? `${p.name}${forMoto}. Produzido pela Carbox Racing em fábrica própria em Embu-Guaçu (SP).`
+          : `${p.name}${forMoto}.${withOptions ? ' Coletor e link em aço inox AISI 304, abraçadeiras em inox e ponteira no material de sua escolha. Acompanha adesivo Carbox.' : ''}\n\nProduzido sob encomenda em fábrica própria em Embu-Guaçu (SP): prazo de fabricação de até ${leadTimeDays} dias úteis após a confirmação do pagamento.`,
     };
   });
 

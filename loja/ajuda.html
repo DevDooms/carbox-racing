@@ -19,6 +19,7 @@
     <!-- núcleo compartilhado com o painel (a ordem importa) -->
     <script src="../compartilhado/js/utils.js" defer></script>
     <script src="../compartilhado/js/site.js" defer></script>
+    <script src="../compartilhado/js/catalogo-site.js" defer></script>
     <script src="../compartilhado/js/data.js" defer></script>
     <script src="../compartilhado/js/catalog.js" defer></script>
     <script src="../compartilhado/js/orders.js" defer></script>
@@ -54,7 +55,7 @@
               <label class="field">
                 <span>Marca da moto</span>
                 <select class="select" name="marca" required>
-                  <option value="">Escolha</option>
+                  <option value="" data-placeholder>Escolha</option>
                 </select>
               </label>
               <label class="field">
@@ -64,7 +65,7 @@
               <label class="field field-wide">
                 <span>O que você procura</span>
                 <select class="select" name="peca" required>
-                  <option value="">Escolha</option>
+                  <option value="" data-placeholder>Escolha</option>
                   <option>Escapamento full</option>
                   <option>Link + ponteira</option>
                   <option>Só a ponteira</option>

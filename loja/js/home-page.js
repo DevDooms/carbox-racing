@@ -159,8 +159,8 @@
     $('[data-brands]').innerHTML = brands
       .map(
         (b) => `
-        <a href="catalogo.html?marca=${b.slug}" class="brand-tile">
-          ${b.icon ? `<img src="${esc(b.icon)}" alt="" />` : ''}
+        <a href="catalogo.html?marca=${b.slug}" class="brand-tile${b.darkIcon ? ' is-dark-icon' : ''}">
+          ${b.icon ? `<img src="${esc(b.icon)}" alt="" />` : `<span class="brand-word" aria-hidden="true">${esc(b.name)}</span>`}
           <div class="meta"><b>${esc(b.name)}</b><span class="mono">${b.models.length} mod.</span></div>
         </a>`,
       )

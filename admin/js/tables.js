@@ -29,7 +29,7 @@
       </div>`;
   }
 
-  const thumb = (src) => `<div class="thumb">${src ? `<img src="${esc(src)}" alt="" />` : ''}</div>`;
+  const thumb = (src) => `<div class="thumb">${src ? `<img src="${esc(src)}" alt="" loading="lazy" />` : ''}</div>`;
 
   Carbox.adminTables = { ordersTable, thumb };
 })(window.Carbox);
